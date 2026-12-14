@@ -1,0 +1,18 @@
+---
+# Only the subject: the required service name gets the placeholder, type and start type are unknown (0).
+raw_sample: '{"EventID":4697,"Computer":"WS8","event_data":{"SubjectUserSid":"S-1-5-21-1111111111-2222222222-3333333333-1105","SubjectUserName":"bob","SubjectDomainName":"EXAMPLE","SubjectLogonId":"0x51c2"},"TimeCreated":"2026-10-15T09:45:00Z"}'
+expected:
+  class_uid: 201004
+  category_uid: 1
+  type_uid: 20100401
+  win_service.name: unknown
+  win_service.cmd_line: null
+  win_service.service_file: null
+  win_service.service_type_id: 0
+  win_service.service_type: Unknown
+  win_service.service_start_type_id: 0
+  win_service.service_start_type: Unknown
+  win_service.service_start_name: null
+  actor.user.name: bob
+  device.hostname: ws8
+  metadata.profiles: []
