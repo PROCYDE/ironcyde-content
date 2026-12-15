@@ -8,6 +8,7 @@
 #   10 with SourceImage (Sysmon ProcessAccess sent as a Windows event) -> Process Activity: Open
 #   5156 -> Network Activity (4001): Open
 #   4103, 4104 -> Script Activity (1009): Execute
+#   4697 -> Windows Service Activity (201004, Windows extension): Create
 # Fail closed: any other event ID is rejected, so unknown events never become fake authentications.
 # The computer that logged the event is the device (host profile where the class asks for it). Host, domain and
 # account names are lowercased, as Windows treats them case-insensitively.
@@ -42,7 +43,7 @@ if eid == 0 && wevt > 0 && wevt < 100000 {
 # Fluent Bit winevtlog sends the event data as a positional list (StringInserts) without names.
 # Name the values by the event template's field order, so the rest of the parser works unchanged.
 if ed == {} && is_array(raw.StringInserts) {
-    field_names = get({"4624": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "LogonGuid", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort", "ImpersonationLevel", "RestrictedAdminMode", "TargetOutboundUserName", "TargetOutboundDomainName", "VirtualAccount", "TargetLinkedLogonId", "ElevatedToken", "RemoteCredentialGuard"], "4625": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "Status", "FailureReason", "SubStatus", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4634": ["TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType"], "4648": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "LogonGuid", "TargetUserName", "TargetDomainName", "TargetLogonGuid", "TargetServerName", "TargetInfo", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4672": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"], "4688": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "NewProcessId", "NewProcessName", "TokenElevationType", "ProcessId", "CommandLine", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "ParentProcessName", "MandatoryLabel"], "4768": ["TargetUserName", "TargetDomainName", "TargetSid", "ServiceName", "ServiceSid", "TicketOptions", "Status", "TicketEncryptionType", "PreAuthType", "IpAddress", "IpPort", "CertIssuerName", "CertSerialNumber", "CertThumbprint"], "4769": ["TargetUserName", "TargetDomainName", "ServiceName", "ServiceSid", "TicketOptions", "TicketEncryptionType", "IpAddress", "IpPort", "Status", "LogonGuid", "TransmittedServices"], "4776": ["PackageName", "TargetUserName", "Workstation", "Status"], "5156": ["ProcessID", "Application", "Direction", "SourceAddress", "SourcePort", "DestAddress", "DestPort", "Protocol", "FilterRTID", "LayerName", "LayerRTID", "RemoteUserID", "RemoteMachineID"], "4103": ["ContextInfo", "UserData", "Payload"], "4104": ["MessageNumber", "MessageTotal", "ScriptBlockText", "ScriptBlockId", "Path"]}, [to_string(eid)]) ?? []
+    field_names = get({"4624": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "LogonGuid", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort", "ImpersonationLevel", "RestrictedAdminMode", "TargetOutboundUserName", "TargetOutboundDomainName", "VirtualAccount", "TargetLinkedLogonId", "ElevatedToken", "RemoteCredentialGuard"], "4625": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "Status", "FailureReason", "SubStatus", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4634": ["TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType"], "4648": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "LogonGuid", "TargetUserName", "TargetDomainName", "TargetLogonGuid", "TargetServerName", "TargetInfo", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4672": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"], "4688": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "NewProcessId", "NewProcessName", "TokenElevationType", "ProcessId", "CommandLine", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "ParentProcessName", "MandatoryLabel"], "4768": ["TargetUserName", "TargetDomainName", "TargetSid", "ServiceName", "ServiceSid", "TicketOptions", "Status", "TicketEncryptionType", "PreAuthType", "IpAddress", "IpPort", "CertIssuerName", "CertSerialNumber", "CertThumbprint"], "4769": ["TargetUserName", "TargetDomainName", "ServiceName", "ServiceSid", "TicketOptions", "TicketEncryptionType", "IpAddress", "IpPort", "Status", "LogonGuid", "TransmittedServices"], "4776": ["PackageName", "TargetUserName", "Workstation", "Status"], "5156": ["ProcessID", "Application", "Direction", "SourceAddress", "SourcePort", "DestAddress", "DestPort", "Protocol", "FilterRTID", "LayerName", "LayerRTID", "RemoteUserID", "RemoteMachineID"], "4103": ["ContextInfo", "UserData", "Payload"], "4104": ["MessageNumber", "MessageTotal", "ScriptBlockText", "ScriptBlockId", "Path"], "4697": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ServiceName", "ServiceFileName", "ServiceType", "ServiceStartType", "ServiceAccount"]}, [to_string(eid)]) ?? []
     inserts = array(raw.StringInserts) ?? []
     for_each(array(field_names) ?? []) -> |i, n| {
         v = get(inserts, [i]) ?? null
@@ -60,7 +61,7 @@ if computer == "" {
   computer = downcase(to_string(raw.host) ?? "")
 }
 
-known = includes([4688, 4672, 4624, 4625, 4634, 4768, 4769, 5156, 4103, 4104, 4776, 4648], eid)
+known = includes([4688, 4672, 4624, 4625, 4634, 4768, 4769, 5156, 4103, 4104, 4776, 4648, 4697], eid)
 if eid == 10 && (to_string(ed.SourceImage) ?? "") != "" {
   known = true
 }
@@ -295,6 +296,76 @@ if eid == 4688 || eid == 10 {
   } else {
     .unmapped = {"application": application}
   }
+} else if eid == 4697 {
+  class_uid = 201004
+  # A service was installed: the subject installed it; ServiceFileName is the command line the service runs.
+  service = {"name": to_string(ed.ServiceName) ?? "", "cmd_line": to_string(ed.ServiceFileName) ?? "", "service_start_name": to_string(ed.ServiceAccount) ?? ""}
+  service = compact(filter(service) -> |_k, v| { v != "-" })
+  # name is required; an event that names no service names none.
+  if !exists(service.name) {
+    service.name = "unknown"
+  }
+  # The service's program file, for the graph and for search: a quoted path as written, else the text up to the first
+  # .exe, .sys or .dll that ends the value or is followed by a space. Anything else (an unquoted path with spaces and
+  # no such extension) is left out rather than guessed; the full value stays in cmd_line.
+  service_cmd = to_string(service.cmd_line) ?? ""
+  quoted = parse_regex(service_cmd, r'^"(?P<path>[^"]+)"') ?? {}
+  # string(), not to_string(): to_string(null) is "" and would never fall through
+  service_path = string(quoted.path) ?? ""
+  if service_path == "" {
+    plain = parse_regex(service_cmd, r'(?i)^(?P<path>[^"]+?\.(exe|sys|dll))(\s|$)') ?? {}
+    service_path = string(plain.path) ?? ""
+  }
+  if service_path != "" {
+    service_file_name = string(split(service_path, "\\")[-1]) ?? service_path
+    service.service_file = {"name": service_file_name, "path": service_path, "type_id": 1}
+  }
+  # ServiceType (hex): 0x1 kernel driver, 0x2 file system driver, 0x10 own process, 0x20 share process; 0x100 on top
+  # marks an interactive service. OCSF: 1, 2, 3 (own process), 4 (share process), 99 (other, value kept as text).
+  type_raw = to_string(ed.ServiceType) ?? ""
+  type_num = parse_int(type_raw) ?? -1
+  service.service_type_id = 0
+  service.service_type = "Unknown"
+  if type_num == 1 {
+    service.service_type_id = 1
+    service.service_type = "Kernel Driver"
+  } else if type_num == 2 {
+    service.service_type_id = 2
+    service.service_type = "File System Driver"
+  } else if type_num == 16 || type_num == 272 {
+    service.service_type_id = 3
+    service.service_type = "Own Process"
+  } else if type_num == 32 || type_num == 288 {
+    service.service_type_id = 4
+    service.service_type = "Share Process"
+  } else if type_num >= 0 {
+    service.service_type_id = 99
+    service.service_type = type_raw
+  }
+  # ServiceStartType: 0 boot, 1 system, 2 automatic, 3 manual, 4 disabled -> OCSF 1 to 5 (auto 3, demand 4).
+  start_raw = to_string(ed.ServiceStartType) ?? ""
+  start_num = parse_int(start_raw) ?? -1
+  service.service_start_type_id = 0
+  service.service_start_type = "Unknown"
+  if start_num >= 0 && start_num <= 4 {
+    service.service_start_type_id = start_num + 1
+    start_caption = get(["Boot", "System", "Auto", "Demand", "Disabled"], [start_num]) ?? null
+    service.service_start_type = string(start_caption) ?? "Unknown"
+  } else if start_num > 4 {
+    service.service_start_type_id = 99
+    service.service_start_type = start_raw
+  }
+  .win_service = service
+  actor = {"user": {"name": "unknown"}}
+  if has_subject {
+    actor.user = subject
+  }
+  logon_id = to_string(ed.SubjectLogonId) ?? ""
+  if logon_id != "" && logon_id != "-" {
+    actor.session = {"uid": logon_id}
+  }
+  .actor = actor
+  .device = device
 } else if powershell {
   class_uid = 1009
   # 4103 (module logging) carries the invocation in Payload, 4104 (script block logging) the script block text.
@@ -470,7 +541,8 @@ if eid == 4688 || eid == 10 {
   }
   .user = user
 }
-.category_uid = to_int(floor(class_uid / 1000))
+# An extension class (Windows: 2xxxxx) keeps its core category: 201004 is System Activity (1).
+.category_uid = to_int(floor(mod(class_uid, 100000) / 1000))
 .class_uid = class_uid
 .activity_id = activity_id
 .type_uid = class_uid * 100 + activity_id

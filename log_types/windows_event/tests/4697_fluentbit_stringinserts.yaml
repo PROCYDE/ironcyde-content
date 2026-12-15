@@ -1,0 +1,22 @@
+---
+# Microsoft Learn's sample event 4697 (account, domain and computer replaced), as Fluent Bit winevtlog StringInserts.
+raw_sample: '{"ProviderName":"Microsoft-Windows-Security-Auditing","EventID":4697,"TimeCreated":"2026-11-17 05:35:03 -0500","EventRecordID":2778,"Channel":"Security","Computer":"DC01.corp.example.test","Message":"A service was installed in the system.","StringInserts":["S-1-5-18","WEB1$","EXAMPLE","0x3e7","AppHostSvc","%windir%\\system32\\svchost.exe -k apphost","0x20","2","localSystem"],"range_id":"TEST"}'
+expected:
+  class_uid: 201004
+  category_uid: 1
+  type_uid: 20100401
+  win_service.name: AppHostSvc
+  win_service.cmd_line: '%windir%\system32\svchost.exe -k apphost'
+  win_service.service_file.path: '%windir%\system32\svchost.exe'
+  win_service.service_file.name: svchost.exe
+  win_service.service_type_id: 4
+  win_service.service_type: Share Process
+  win_service.service_start_type_id: 3
+  win_service.service_start_type: Auto
+  win_service.service_start_name: localSystem
+  actor.user.name: web1$
+  actor.user.uid: S-1-5-18
+  actor.session.uid: '0x3e7'
+  device.hostname: dc01.corp.example.test
+  metadata.event_code: '4697'
+  metadata.profiles: []

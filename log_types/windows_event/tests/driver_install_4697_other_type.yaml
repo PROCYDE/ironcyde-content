@@ -1,0 +1,18 @@
+---
+# A recognizer driver (0x8) set to start at boot, with no subject and no account: type kept as text, unknown actor.
+raw_sample: '{"EventID":4697,"Computer":"WS7","event_data":{"SubjectUserSid":"-","SubjectUserName":"-","SubjectDomainName":"-","SubjectLogonId":"-","ServiceName":"fltrec","ServiceFileName":"\\SystemRoot\\System32\\drivers\\fltrec.sys","ServiceType":"0x8","ServiceStartType":"0","ServiceAccount":"-"},"TimeCreated":"2026-10-15T09:40:00Z"}'
+expected:
+  class_uid: 201004
+  category_uid: 1
+  type_uid: 20100401
+  win_service.name: fltrec
+  win_service.service_file.name: fltrec.sys
+  win_service.service_type_id: 99
+  win_service.service_type: '0x8'
+  win_service.service_start_type_id: 1
+  win_service.service_start_type: Boot
+  win_service.service_start_name: null
+  actor.user.name: unknown
+  actor.session: null
+  device.hostname: ws7
+  metadata.profiles: []

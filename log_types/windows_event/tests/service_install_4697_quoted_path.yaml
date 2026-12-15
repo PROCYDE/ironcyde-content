@@ -1,0 +1,13 @@
+---
+# A quoted program path with spaces and arguments: the file is the quoted part.
+raw_sample: '{"EventID":4697,"Computer":"APP2","event_data":{"SubjectUserSid":"S-1-5-21-1111111111-2222222222-3333333333-1106","SubjectUserName":"deploy","SubjectDomainName":"EXAMPLE","SubjectLogonId":"0x7d1e","ServiceName":"ExampleAgent","ServiceFileName":"\"C:\\Program Files\\Example Agent\\agent.exe\" --service","ServiceType":"0x10","ServiceStartType":"2","ServiceAccount":"NT AUTHORITY\\LocalService"},"TimeCreated":"2026-10-15T10:00:00Z"}'
+expected:
+  class_uid: 201004
+  type_uid: 20100401
+  win_service.cmd_line: '"C:\Program Files\Example Agent\agent.exe" --service'
+  win_service.service_file.path: 'C:\Program Files\Example Agent\agent.exe'
+  win_service.service_file.name: agent.exe
+  win_service.service_start_name: 'NT AUTHORITY\LocalService'
+  win_service.service_start_type_id: 3
+  win_service.service_start_type: Auto
+  metadata.profiles: []

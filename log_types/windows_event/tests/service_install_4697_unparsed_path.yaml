@@ -1,0 +1,9 @@
+---
+# An unquoted path with spaces and no .exe, .sys or .dll: no program file is guessed; the command line is kept.
+raw_sample: '{"EventID":4697,"Computer":"APP3","event_data":{"SubjectUserSid":"S-1-5-21-1111111111-2222222222-3333333333-1106","SubjectUserName":"deploy","SubjectDomainName":"EXAMPLE","SubjectLogonId":"0x7d1f","ServiceName":"RunAgent","ServiceFileName":"C:\\Program Files\\Example Agent\\run agent","ServiceType":"0x10","ServiceStartType":"3","ServiceAccount":"LocalSystem"},"TimeCreated":"2026-10-15T10:05:00Z"}'
+expected:
+  class_uid: 201004
+  type_uid: 20100401
+  win_service.cmd_line: 'C:\Program Files\Example Agent\run agent'
+  win_service.service_file: null
+  metadata.profiles: []
