@@ -221,7 +221,7 @@ if error_code != "" {
   "cloud": cloud,
   "http_request": {"user_agent": to_string(raw.userAgent) ?? ""},
   "metadata": {
-    "version": "1.9.0",
+    "version": "1.10.0",
     "uid": to_string(raw.eventID) ?? "",
     "event_code": to_string(raw.eventType) ?? "",
     "log_name": "CloudTrail",

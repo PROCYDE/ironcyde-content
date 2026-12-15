@@ -150,7 +150,7 @@ if request_uri != "" {
   "message": strip_whitespace("Kubernetes audit: " + verb + " " + request_uri),
   "metadata": {
     "product": {"name": "Kubernetes", "vendor_name": "Kubernetes"},
-    "version": "1.9.0",
+    "version": "1.10.0",
     "uid": audit_id,
     "log_name": "audit",
     "log_level": string(e.level) ?? "",

@@ -74,7 +74,7 @@ activity_id = 6
   "src_endpoint": src,
   "dst_endpoint": dst,
   "metadata": {
-    "version": "1.9.0",
+    "version": "1.10.0",
     "product": {"name": "TRex EMU", "vendor_name": "Cisco"},
     "log_name": kind,
     "original_time": original_time,

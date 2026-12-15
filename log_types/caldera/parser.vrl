@@ -107,7 +107,7 @@ paw = to_string(raw.paw) ?? ""
   "process": {"name": executor, "cmd_line": command, "uid": process_uid, "user": {"name": user}},
   "attacks": [attack],
   "metadata": {
-    "version": "1.9.0",
+    "version": "1.10.0",
     "product": {"name": "MITRE Caldera", "vendor_name": "MITRE"},
     "log_name": "operation link",
     "uid": link_uid,

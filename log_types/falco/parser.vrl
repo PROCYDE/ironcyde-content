@@ -145,7 +145,7 @@ activity_id = 0
   "message": to_string(raw.output) ?? rule,
   "metadata": {
     "product": {"name": "Falco", "vendor_name": "Sysdig"},
-    "version": "1.9.0",
+    "version": "1.10.0",
     "log_name": to_string(raw.source) ?? "",
     "event_code": rule,
     "original_time": original_time,
