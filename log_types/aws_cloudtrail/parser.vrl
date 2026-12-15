@@ -157,6 +157,7 @@ if request_uid != "" {
     request_data = compact({
       "userName": string(request.userName) ?? "",
       "policyName": string(request.policyName) ?? "",
+      "policyArn": string(request.policyArn) ?? "",
       "roleArn": string(request.roleArn) ?? "",
       "roleSessionName": string(request.roleSessionName) ?? "",
     })
