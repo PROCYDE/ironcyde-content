@@ -10,10 +10,8 @@ name: content-test
 # request's files are only read as data, inside a container without network access. Pull requests from forks
 # are not tested. The image is never cached, because pull request runs can read caches.
 #
-# A second, strict run applies this repository's own bar, which is higher than what IRONCYDE asks of content in
-# general: besides valid OCSF, no OCSF warning other than a missing recommended attribute, and declared profiles
-# in every event (check_content_report.py). The checker is the copy from main, never the pull request's, and it
-# only parses the report as JSON.
+# The run is strict: warnings fail as well as errors (a class without a case, a case without expected fields, a
+# declared but unused profile, a deprecated attribute, ...). Missing recommended attributes are only counted.
 
 on:
   pull_request_target:
@@ -31,7 +29,7 @@ concurrency:
 env:
   # The IRONCYDE release whose checks the content must pass, pinned by digest so a moved tag cannot change what the
   # content is checked against. Renovate updates the tag and the digest together (custom manager in renovate.json).
-  IRONCYDE_API_IMAGE: registry.procyde.online/ironcyde/ironcyde-api:2.0.0@sha256:d1952c3b30f57bb48e08972a650902a3a3c15b5d71e1a2fa736b0136caf13e1c
+  IRONCYDE_API_IMAGE: registry.procyde.online/ironcyde/ironcyde-api:3.0.0@sha256:ea4b2d2434b88824527257b997a82c71624e748ac718c1236e1e5e59603187b7
 
 jobs:
   content-test:
@@ -41,13 +39,6 @@ jobs:
     timeout-minutes: 15
     environment: ironcyde-registry
     steps:
-      # The quality checker as it is on main (pull_request_target's default ref), never the pull request's.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: trusted
-          sparse-checkout: .github/content-checks
-          persist-credentials: false
-
       # On pull_request_target the default checkout is main; read the pull request's head instead, as data only.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,18 +62,4 @@ jobs:
           docker run --rm --network none --read-only --tmpfs /tmp \
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 4g \
             --volume "$GITHUB_WORKSPACE/content:/content:ro" \
-            "$IRONCYDE_API_IMAGE" content test --format github /content
-
-      # The strict run exits non-zero for missing recommended attributes, which this repository tolerates; the
-      # checker decides. An unreadable report (the run itself broke) fails the checker.
-      - name: Write the strict report
-        if: ${{ !cancelled() }}
-        run: |
-          docker run --rm --network none --read-only --tmpfs /tmp \
-            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 4g \
-            --volume "$GITHUB_WORKSPACE/content:/content:ro" \
-            "$IRONCYDE_API_IMAGE" content test --format json --strict /content > "$RUNNER_TEMP/report.json" || true
-
-      - name: Check the content quality bar
-        if: ${{ !cancelled() }}
-        run: python3 trusted/.github/content-checks/check_content_report.py "$RUNNER_TEMP/report.json"
+            "$IRONCYDE_API_IMAGE" content test --format github --strict /content
