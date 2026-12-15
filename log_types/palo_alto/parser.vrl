@@ -140,7 +140,7 @@ if allowed {
 
 log_type = downcase(to_string(raw.type) ?? "")
 metadata = {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "log_name": log_type,
   "original_time": original_time,
   "product": {"name": "PAN-OS", "vendor_name": "Palo Alto Networks"},

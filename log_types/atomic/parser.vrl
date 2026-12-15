@@ -111,7 +111,7 @@ if atomic_test != "" {
   "time": time_ms,
   "message": message,
   "metadata": {
-    "version": "1.9.0",
+    "version": "1.10.0",
     "product": {"name": "Atomic Red Team", "vendor_name": "Red Canary"},
     "event_code": atomic_test,
     "original_time": original_time,

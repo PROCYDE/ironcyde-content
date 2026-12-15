@@ -9,8 +9,8 @@ source of truth; read it before you edit, and follow it where this file is short
   addresses, domains, names and placeholder IDs from the
   [test data rules](CONTRIBUTING.md#test-data-rules); never copy values from a real system or log.
 - **This repository is stricter than IRONCYDE**: the product accepts small parsers with one case. Official
-  content follows the [quality rules](CONTRIBUTING.md#quality-rules-for-this-repository), and CI enforces
-  them:
+  content follows the [quality rules](CONTRIBUTING.md#quality-rules-for-this-repository). CI runs
+  IRONCYDE's strict content test; reviewers check the rules it cannot:
   - a regression case for every class and every branch a parser can emit, fallbacks and placeholders
     included; each case asserts `class_uid`, `type_uid` and `metadata.profiles`;
   - valid OCSF for the version in `metadata.version` with no warning except missing recommended attributes;
@@ -26,11 +26,7 @@ source of truth; read it before you edit, and follow it where this file is short
   python3 .github/content-checks/check_test_data.py
   ```
 
-  ```bash
-  python3 .github/content-checks/check_case_coverage.py
-  ```
-
-  and the content test with `--format json --strict`, checked by `check_content_report.py`. Fix every
+  and the content test with `--strict` from the release the `content-test` workflow pins. Fix every
   finding in the parser; do not weaken an assertion or drop data to make a check pass.
 - **Field paths are an interface**: detections and searches use them. When a change moves or removes a
   field, list it in the pull request under "Field path changes for consumers".

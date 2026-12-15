@@ -190,7 +190,7 @@ if request_uri != "" {
 http_request = compact(http_request)
 
 metadata = {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "uid": to_string(raw.uuid) ?? "",
   "event_code": event_type,
   "log_name": "System Log",

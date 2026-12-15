@@ -30,8 +30,9 @@ the original raw text in `.message`, including when that text is JSON; decode it
 
 IRONCYDE itself accepts simple parsers: a custom Log Type may map a handful of fields, cover one event
 shape and carry a single case, and it installs and runs as long as its output is valid. The rules in
-this section are stricter on purpose. They apply to the official content in this repository only, and
-CI enforces them here, not in the product.
+this section are stricter on purpose. They apply to the official content in this repository only.
+CI enforces what IRONCYDE's strict content check covers (see [Validate](#validate)); reviewers check the
+rest.
 
 **Every branch has a case.**
 
@@ -40,7 +41,8 @@ CI enforces them here, not in the product.
   regression case.
 - Every case asserts `class_uid`, `type_uid` and `metadata.profiles`, and beyond that the values the
   branch is there to produce. Assert absence with `null` where a branch must leave a field out.
-- Write each class a parser emits as a literal (`class_uid = 4001`), so the coverage check can read it.
+- Write each class a parser emits as a literal (`class_uid = 4001`), so the strict check can find a class
+  without a case.
 - Rejections cannot be asserted: a case whose sample the parser aborts fails. Say in the parser's header
   what it rejects and why.
 
@@ -207,54 +209,44 @@ docker run --rm --network none -v "$PWD:/content:ro" \
   registry.procyde.online/ironcyde/ironcyde-api:<version> content test /content
 ```
 
-`--log-type <key>` limits the run to one Log Type, `--strict` fails cases on OCSF recommendations too, and
-`--format json` prints the complete report, including each case's normalized event.
+`--log-type <key>` limits the run to one Log Type, and `--format json` prints the complete report, including
+each case's normalized event.
 
-Two more checks hold the content to the [quality rules](#quality-rules-for-this-repository):
-
-- **Case coverage** (`content-checks` workflow):
-  [`check_case_coverage.py`](.github/content-checks/check_case_coverage.py) reads the classes each parser
-  can emit from `parser.vrl` and fails when one has no case, when a case does not assert `class_uid`,
-  `type_uid` and `metadata.profiles`, or when a case's `type_uid` does not match its class and activity.
-- **Content quality** (`content-test` workflow):
-  [`check_content_report.py`](.github/content-checks/check_content_report.py) reads the report of a
-  strict run and fails on every OCSF warning except a missing recommended attribute, and on an event
-  without `metadata.profiles`.
-
-Run them locally:
-
-```bash
-python3 .github/content-checks/check_case_coverage.py
-```
+CI runs the check with `--strict`, which holds the content to the
+[quality rules](#quality-rules-for-this-repository) as far as IRONCYDE can check them: warnings fail as
+well as errors. A warning is a class the parser can emit without a case, a case without expected fields,
+a declared profile the event does not use, or another OCSF warning such as a deprecated attribute or an
+enum caption that does not match its ID. Missing recommended attributes are only counted; the report lists
+them for each case. Run it the same way before you open a pull request:
 
 ```bash
 docker run --rm --network none -v "$PWD:/content:ro" \
-  registry.procyde.online/ironcyde/ironcyde-api:<version> content test --format json --strict /content > report.json
-python3 .github/content-checks/check_content_report.py report.json
+  registry.procyde.online/ironcyde/ironcyde-api:<version> content test --strict /content
 ```
 
-The strict run itself exits non-zero as long as recommended attributes are missing; the checker decides.
+The check does not verify that every case asserts `class_uid`, `type_uid` and `metadata.profiles`, or that
+every branch of a parser has a case. Reviewers check those rules.
 
 ### Moving to a new OCSF version
 
 The workflow pins one IRONCYDE release, and that release fixes the OCSF version the content is checked
 against. The checks and the schema therefore always change together with the pin, never underneath a
 pull request. A newer schema changes what the checks report: events that still declare the old
-`metadata.version` get a version warning, attributes are deprecated, and optional attributes become
-recommended.
+`metadata.version` get a recommendation to raise it, attributes are deprecated, and optional attributes
+become recommended.
 
 Upgrade in one pull request:
 
 1. Raise the image pin in [`content-test.yml`](.github/workflows/content-test.yml) to the release that
    brings the new schema.
 2. Set `metadata.version` in every parser to the new version.
-3. Fix what the content quality check now reports (deprecated classes and attributes, changed enum
+3. Fix what the strict content test now reports (deprecated classes and attributes, changed enum
    captions), and fill the newly recommended attributes where the sources have the data.
 4. List changed field paths in the pull request.
 
 Pull requests are tested with the workflow from `main`, so this pull request is still checked by the old
-release in CI: run the content test and the content quality check locally with the new release and say
-so in the pull request. Until then, parsers stay on the version the pinned release validates.
+release in CI: run the strict content test locally with the new release and say so in the pull request.
+Until then, parsers stay on the version the pinned release validates.
 
 ## Publish a reviewed update
 

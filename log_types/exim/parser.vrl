@@ -174,7 +174,7 @@ if includes(["<=", "=>", "->", "**", "=="], flag) {
   "dst_endpoint": dst,
   "metadata": {
     "product": {"name": "Exim", "vendor_name": "Exim"},
-    "version": "1.9.0",
+    "version": "1.10.0",
     "log_name": "mainlog",
     "original_time": string!(head.ts),
     "profiles": [],

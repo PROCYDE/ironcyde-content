@@ -145,7 +145,7 @@ if is_object(rest.http_request) {
   "http_request": http_request,
   "metadata": {
     "product": {"name": "authentik", "vendor_name": "Authentik Security"},
-    "version": "1.9.0",
+    "version": "1.10.0",
     "log_name": "events",
     "log_provider": string(e.app) ?? "",
     "event_code": action,

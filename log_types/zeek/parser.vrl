@@ -152,7 +152,7 @@ msg = strip_whitespace(proto + " " + src_ip + ":" + to_string(src.port) + " -> "
   "app_protocol_name": service,
   "initiator_id": 1,
   "metadata": {
-    "version": "1.9.0",
+    "version": "1.10.0",
     "uid": uid,
     "log_name": "conn",
     "original_time": original_time,

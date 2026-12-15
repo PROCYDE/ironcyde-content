@@ -89,7 +89,7 @@ if parsed_ts != null {
 }
 
 metadata = {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "product": {"name": "Snort", "vendor_name": "Cisco"},
   "original_time": original_time,
   "profiles": [],

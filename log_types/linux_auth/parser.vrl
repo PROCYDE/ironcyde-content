@@ -145,7 +145,7 @@ if is_object(sudo_run) {
     },
     "metadata": {
       "product": {"name": "sudo", "vendor_name": "linux"},
-      "version": "1.9.0",
+      "version": "1.10.0",
       "log_name": "auth",
       "original_time": original_time,
       "profiles": [],
@@ -235,7 +235,7 @@ if is_object(sudo_run) {
     "dst_endpoint": {"hostname": host},
     "metadata": {
       "product": {"name": program, "vendor_name": "linux"},
-      "version": "1.9.0",
+      "version": "1.10.0",
       "log_name": "auth",
       "original_time": original_time,
       "profiles": [],

@@ -180,7 +180,7 @@ source = to_string(raw.DetectionSource) ?? ""
   # type_id 0 (Unknown): the alert does not say what kind of device it is.
   "device": {"hostname": host, "uid": device_uid, "type_id": 0},
   "metadata": {
-    "version": "1.9.0",
+    "version": "1.10.0",
     "uid": alert_id,
     "log_name": "Alert",
     "original_time": original_time,
