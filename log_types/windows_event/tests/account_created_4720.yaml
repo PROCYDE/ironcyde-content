@@ -1,0 +1,25 @@
+---
+# A user account was created: Create on Account Change, with the operator as the actor and the new
+# account's AD attributes in unmapped.
+raw_sample: '{"EventID":4720,"Computer":"DC1.example.test","message":"A user account was created","event_data":{"SubjectUserSid":"S-1-5-21-1111111111-2222222222-3333333333-500","SubjectUserName":"alice","SubjectDomainName":"EXAMPLE","SubjectLogonId":"0x1F3AC21","TargetUserSid":"S-1-5-21-1111111111-2222222222-3333333333-1107","TargetUserName":"deploy","TargetDomainName":"EXAMPLE","PrivilegeList":"-","SamAccountName":"deploy","DisplayName":"<value not set>","UserPrincipalName":"-","HomeDirectory":"-","HomePath":"-","ScriptPath":"-","ProfilePath":"-","UserWorkstations":"-","PasswordLastSet":"%%1794","PasswordExpires":"%%1794","PrimaryGroupId":"513","AllowedToDelegateTo":"-","OldUacValue":"0x0","NewUacValue":"0x15","UserAccountControl":"%%2080\r\n\t\t%%2082","UserParameters":"%%1792","SidHistory":"-","LogonHours":"%%1793"},"TimeCreated":"2026-10-15T09:20:18Z","RecordNumber":86100}'
+expected:
+  class_uid: 3007
+  category_uid: 3
+  type_uid: 300701
+  activity_id: 1
+  severity_id: 1
+  status_id: 1
+  status: Success
+  time: 1792056018000
+  message: A user account was created
+  user.name: deploy
+  user.uid: S-1-5-21-1111111111-2222222222-3333333333-1107
+  user.domain: example
+  actor.user.name: alice
+  actor.user.domain: example
+  device.hostname: dc1.example.test
+  metadata.event_code: '4720'
+  metadata.uid: '86100'
+  metadata.product.name: Windows
+  metadata.product.vendor_name: Microsoft
+  metadata.profiles: [host]

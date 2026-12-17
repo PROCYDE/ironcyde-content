@@ -1,0 +1,21 @@
+---
+# The replication read of a directory object with Control Access - the DCSync shape of a 4662 - as
+# Entity Management: Read, with the extended-right GUIDs kept in unmapped.properties.
+raw_sample: '{"EventID":4662,"Computer":"DC1.example.test","message":"An operation was performed on an object.","event_data":{"SubjectUserSid":"S-1-5-21-1111111111-2222222222-3333333333-1107","SubjectUserName":"deploy","SubjectDomainName":"EXAMPLE","SubjectLogonId":"0x17A4CE05","ObjectServer":"DS","ObjectType":"%{19195a5b-6da0-11d0-afd3-00c04fd930c9}","ObjectName":"%{e0167643-27f1-4cce-b4c1-8d00260ca0ff}","OperationType":"Object Access","HandleId":"0x0","AccessList":"%%7688\r\n\t\t\t\t","AccessMask":"0x100","Properties":"%%7688\r\n\t\t{1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}\r\n\t{19195a5b-6da0-11d0-afd3-00c04fd930c9}\r\n","AdditionalInfo":"-"},"TimeCreated":"2026-10-15T09:20:18Z","RecordNumber":86104}'
+expected:
+  class_uid: 3004
+  category_uid: 3
+  type_uid: 300402
+  activity_id: 2
+  severity_id: 1
+  status_id: 1
+  status: Success
+  time: 1792056018000
+  message: An operation was performed on an object.
+  actor.user.name: deploy
+  actor.user.domain: example
+  entity.name: '%{e0167643-27f1-4cce-b4c1-8d00260ca0ff}'
+  device.hostname: dc1.example.test
+  metadata.event_code: '4662'
+  metadata.uid: '86104'
+  metadata.profiles: [host]
