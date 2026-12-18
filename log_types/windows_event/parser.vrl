@@ -9,7 +9,13 @@
 #   5156 -> Network Activity (4001): Open
 #   4103, 4104 -> Script Activity (1009): Execute
 #   4697 -> Windows Service Activity (201004, Windows extension): Create
+#   4662 on a DS object with Control Access (0x100) -> Entity Management (3004): Read, the replication
+#     read behind DCSync; every other 4662 is routine object access and rejected
+#   4720 -> User Management (3007): Create;  4728 -> Group Management (3006): Add User
+#   4 on the OpenSSH/Operational channel -> Authentication (3002): Logon, from sshd's own words
 # Fail closed: any other event ID is rejected, so unknown events never become fake authentications.
+# Also rejected: a 4662 that is not the DS Control Access read, an OpenSSH line that records no
+# authentication outcome (banners, disconnects, key exchange), and an eid 4 on any other channel.
 # The computer that logged the event is the device (host profile where the class asks for it). Host, domain and
 # account names are lowercased, as Windows treats them case-insensitively.
 
@@ -43,7 +49,7 @@ if eid == 0 && wevt > 0 && wevt < 100000 {
 # Fluent Bit winevtlog sends the event data as a positional list (StringInserts) without names.
 # Name the values by the event template's field order, so the rest of the parser works unchanged.
 if ed == {} && is_array(raw.StringInserts) {
-    field_names = get({"4624": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "LogonGuid", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort", "ImpersonationLevel", "RestrictedAdminMode", "TargetOutboundUserName", "TargetOutboundDomainName", "VirtualAccount", "TargetLinkedLogonId", "ElevatedToken", "RemoteCredentialGuard"], "4625": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "Status", "FailureReason", "SubStatus", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4634": ["TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType"], "4648": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "LogonGuid", "TargetUserName", "TargetDomainName", "TargetLogonGuid", "TargetServerName", "TargetInfo", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4672": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"], "4688": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "NewProcessId", "NewProcessName", "TokenElevationType", "ProcessId", "CommandLine", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "ParentProcessName", "MandatoryLabel"], "4768": ["TargetUserName", "TargetDomainName", "TargetSid", "ServiceName", "ServiceSid", "TicketOptions", "Status", "TicketEncryptionType", "PreAuthType", "IpAddress", "IpPort", "CertIssuerName", "CertSerialNumber", "CertThumbprint"], "4769": ["TargetUserName", "TargetDomainName", "ServiceName", "ServiceSid", "TicketOptions", "TicketEncryptionType", "IpAddress", "IpPort", "Status", "LogonGuid", "TransmittedServices"], "4776": ["PackageName", "TargetUserName", "Workstation", "Status"], "5156": ["ProcessID", "Application", "Direction", "SourceAddress", "SourcePort", "DestAddress", "DestPort", "Protocol", "FilterRTID", "LayerName", "LayerRTID", "RemoteUserID", "RemoteMachineID"], "4103": ["ContextInfo", "UserData", "Payload"], "4104": ["MessageNumber", "MessageTotal", "ScriptBlockText", "ScriptBlockId", "Path"], "4697": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ServiceName", "ServiceFileName", "ServiceType", "ServiceStartType", "ServiceAccount"]}, [to_string(eid)]) ?? []
+    field_names = get({"4624": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "LogonGuid", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort", "ImpersonationLevel", "RestrictedAdminMode", "TargetOutboundUserName", "TargetOutboundDomainName", "VirtualAccount", "TargetLinkedLogonId", "ElevatedToken", "RemoteCredentialGuard"], "4625": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "Status", "FailureReason", "SubStatus", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4634": ["TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType"], "4648": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "LogonGuid", "TargetUserName", "TargetDomainName", "TargetLogonGuid", "TargetServerName", "TargetInfo", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4672": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"], "4688": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "NewProcessId", "NewProcessName", "TokenElevationType", "ProcessId", "CommandLine", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "ParentProcessName", "MandatoryLabel"], "4768": ["TargetUserName", "TargetDomainName", "TargetSid", "ServiceName", "ServiceSid", "TicketOptions", "Status", "TicketEncryptionType", "PreAuthType", "IpAddress", "IpPort", "CertIssuerName", "CertSerialNumber", "CertThumbprint"], "4769": ["TargetUserName", "TargetDomainName", "ServiceName", "ServiceSid", "TicketOptions", "TicketEncryptionType", "IpAddress", "IpPort", "Status", "LogonGuid", "TransmittedServices"], "4776": ["PackageName", "TargetUserName", "Workstation", "Status"], "5156": ["ProcessID", "Application", "Direction", "SourceAddress", "SourcePort", "DestAddress", "DestPort", "Protocol", "FilterRTID", "LayerName", "LayerRTID", "RemoteUserID", "RemoteMachineID"], "4103": ["ContextInfo", "UserData", "Payload"], "4104": ["MessageNumber", "MessageTotal", "ScriptBlockText", "ScriptBlockId", "Path"], "4697": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ServiceName", "ServiceFileName", "ServiceType", "ServiceStartType", "ServiceAccount"], "4662": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ObjectServer", "ObjectType", "ObjectName", "OperationType", "HandleId", "AccessList", "AccessMask", "Properties", "AdditionalInfo", "AdditionalInfo2"], "4720": ["TargetUserName", "TargetDomainName", "TargetUserSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList", "SamAccountName", "DisplayName", "UserPrincipalName", "HomeDirectory", "HomePath", "ScriptPath", "ProfilePath", "UserWorkstations", "PasswordLastSet", "PasswordExpires", "PrimaryGroupId", "AllowedToDelegateTo", "OldUacValue", "NewUacValue", "UserAccountControl", "UserParameters", "SidHistory", "LogonHours"], "4728": ["MemberName", "MemberSid", "TargetUserName", "TargetDomainName", "TargetUserSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"]}, [to_string(eid)]) ?? []
     inserts = array(raw.StringInserts) ?? []
     for_each(array(field_names) ?? []) -> |i, n| {
         v = get(inserts, [i]) ?? null
@@ -61,8 +67,21 @@ if computer == "" {
   computer = downcase(to_string(raw.host) ?? "")
 }
 
-known = includes([4688, 4672, 4624, 4625, 4634, 4768, 4769, 5156, 4103, 4104, 4776, 4648, 4697], eid)
+powershell = eid == 4103 || eid == 4104
+log_name = to_string(raw.channel) ?? ""
+if log_name == "" {
+  log_name = to_string(raw.Channel) ?? ""
+}
+if log_name == "" {
+  log_name = if powershell { "Microsoft-Windows-PowerShell/Operational" } else if eid == 10 { "Microsoft-Windows-Sysmon/Operational" } else { "Security" }
+}
+
+known = includes([4688, 4672, 4624, 4625, 4634, 4768, 4769, 5156, 4103, 4104, 4776, 4648, 4697, 4662, 4720, 4728], eid)
 if eid == 10 && (to_string(ed.SourceImage) ?? "") != "" {
+  known = true
+}
+# An eid 4 is only OpenSSH's when the record comes from its channel.
+if eid == 4 && log_name == "OpenSSH/Operational" {
   known = true
 }
 if !known {
@@ -89,20 +108,12 @@ if record_uid == "" {
 if record_uid == "" {
   record_uid = to_string(raw.RecordNumber) ?? ""
 }
-powershell = eid == 4103 || eid == 4104
-log_name = to_string(raw.channel) ?? ""
-if log_name == "" {
-  log_name = to_string(raw.Channel) ?? ""
-}
-if log_name == "" {
-  log_name = if powershell { "Microsoft-Windows-PowerShell/Operational" } else if eid == 10 { "Microsoft-Windows-Sysmon/Operational" } else { "Security" }
-}
 log_provider = to_string(raw.provider_name) ?? ""
 if log_provider == "" {
   log_provider = to_string(raw.ProviderName) ?? ""
 }
 if log_provider == "" {
-  log_provider = if powershell { "Microsoft-Windows-PowerShell" } else if eid == 10 { "Microsoft-Windows-Sysmon" } else { "Microsoft-Windows-Security-Auditing" }
+  log_provider = if powershell { "Microsoft-Windows-PowerShell" } else if eid == 10 { "Microsoft-Windows-Sysmon" } else if eid == 4 { "sshd" } else { "Microsoft-Windows-Security-Auditing" }
 }
 
 # ISO 8601, or Fluent Bit's "2026-11-17 05:02:49 -0500".
@@ -366,6 +377,167 @@ if eid == 4688 || eid == 10 {
   }
   .actor = actor
   .device = device
+} else if eid == 4720 {
+  # A user account was created: the new account is the event's user, the operator its actor. The
+  # account's AD attributes have no OCSF home and stay in unmapped, the source's placeholders included.
+  # Account Change (3001) is deprecated; User Management (3007) is its successor.
+  class_uid = 3007
+  activity_id = 1
+  if computer != "" {
+    .device = device
+    .metadata.profiles = ["host"]
+  }
+  if has_subject {
+    .actor = {"user": subject}
+  }
+  .user = if has_target { target } else { {"name": "unknown"} }
+  # The event only fires for a completed creation.
+  .status_id = 1
+  .status = "Success"
+  .unmapped = {
+    "privileges": to_string(ed.PrivilegeList) ?? "",
+    "display_name": to_string(ed.DisplayName) ?? "",
+    "user_principal_name": to_string(ed.UserPrincipalName) ?? "",
+    "home_directory": to_string(ed.HomeDirectory) ?? "",
+    "home_path": to_string(ed.HomePath) ?? "",
+    "script_path": to_string(ed.ScriptPath) ?? "",
+    "profile_path": to_string(ed.ProfilePath) ?? "",
+    "user_workstations": to_string(ed.UserWorkstations) ?? "",
+    "password_last_set": to_string(ed.PasswordLastSet) ?? "",
+    "password_expires": to_string(ed.PasswordExpires) ?? "",
+    "primary_group_id": to_string(ed.PrimaryGroupId) ?? "",
+    "allowed_to_delegate_to": to_string(ed.AllowedToDelegateTo) ?? "",
+    "old_uac_value": to_string(ed.OldUacValue) ?? "",
+    "new_uac_value": to_string(ed.NewUacValue) ?? "",
+    "user_account_control": to_string(ed.UserAccountControl) ?? "",
+    "sid_history": to_string(ed.SidHistory) ?? "",
+    "logon_hours": to_string(ed.LogonHours) ?? "",
+  }
+} else if eid == 4728 {
+  # A member was added to a security-enabled group: the group is the event's target and the member
+  # its user. MemberName is a DN ("CN=deploy,CN=Users,DC=example,DC=test") or a SID; an account name
+  # is the DN's first CN. An SSH-like case-sensitive name does not apply, but group names are
+  # lowercased as Windows treats them case-insensitively.
+  class_uid = 3006
+  activity_id = 3
+  if computer != "" {
+    .device = device
+    .metadata.profiles = ["host"]
+  }
+  if has_subject {
+    .actor = {"user": subject}
+  }
+  group = {"name": downcase(to_string(ed.TargetUserName) ?? ""), "uid": to_string(ed.TargetUserSid) ?? "", "domain": downcase(to_string(ed.TargetDomainName) ?? "")}
+  group = compact(filter(group) -> |_k, v| { v != "-" })
+  if length(group) == 0 {
+    group = {"name": "unknown"}
+  }
+  .group = group
+  member = {"uid": to_string(ed.MemberSid) ?? "", "name": ""}
+  member_name = downcase(to_string(ed.MemberName) ?? "")
+  if starts_with(member_name, "cn=") {
+    first_cn = string(split(member_name, ",")[0]) ?? ""
+    member.name = string(split(first_cn, "=", 2)[1]) ?? member_name
+  } else if member_name != "" {
+    member.name = member_name
+  }
+  member = compact(filter(member) -> |_k, v| { v != "-" && v != "" })
+  if length(member) > 0 {
+    .users = [member]
+  }
+  # The event only fires for a completed addition.
+  .status_id = 1
+  .status = "Success"
+  .unmapped = {
+    "member_name": to_string(ed.MemberName) ?? "",
+    "privileges": to_string(ed.PrivilegeList) ?? "",
+  }
+} else if eid == 4662 {
+  # An operation on a directory object. Only a Control Access read of a DS object is mapped - the
+  # replication read behind DCSync, whose access mask carries 0x100; routine object access aborts.
+  # The 0x100 bit is extracted arithmetically, as a % expression would read like metadata access.
+  mask = parse_int(to_string(ed.AccessMask) ?? "") ?? 0
+  control_access = to_int(mask / 256) - 2 * to_int(mask / 512)
+  if downcase(to_string(ed.ObjectServer) ?? "") != "ds" || control_access != 1 {
+    abort "no_match"
+  }
+  class_uid = 3004
+  activity_id = 2
+  if computer != "" {
+    .device = device
+    .metadata.profiles = ["host"]
+  }
+  if has_subject {
+    .actor = {"user": subject}
+  }
+  entity = {"name": to_string(ed.ObjectName) ?? ""}
+  entity = compact(filter(entity) -> |_k, v| { v != "-" })
+  if length(entity) == 0 {
+    entity = {"name": "unknown"}
+  }
+  .entity = entity
+  # The object's type GUID has no enum-backed OCSF home; the Properties field carries the
+  # extended-right GUIDs (DS-Replication-Get-Changes and kin) that mark a replication read.
+  .status_id = 1
+  .status = "Success"
+  .unmapped = {
+    "object_server": to_string(ed.ObjectServer) ?? "",
+    "object_type": to_string(ed.ObjectType) ?? "",
+    "operation_type": to_string(ed.OperationType) ?? "",
+    "access_list": to_string(ed.AccessList) ?? "",
+    "access_mask": to_string(ed.AccessMask) ?? "",
+    "properties": to_string(ed.Properties) ?? "",
+    "handle_id": to_string(ed.HandleId) ?? "",
+    "additional_info": to_string(ed.AdditionalInfo) ?? "",
+  }
+} else if eid == 4 {
+  # OpenSSH/Operational: sshd's own words. Only lines that record an authentication outcome are
+  # mapped; banners, disconnects and key-exchange lines abort.
+  class_uid = 3002
+  activity_id = 1
+  line = msg
+  if starts_with(line, "sshd-session: ") {
+    line = replace(line, "sshd-session: ", "", count: 1)
+  } else if starts_with(line, "sshd: ") {
+    line = replace(line, "sshd: ", "", count: 1)
+  }
+  ssh_failed = true
+  attempt = parse_regex(line, r'^Failed password for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
+  if attempt == null {
+    # No failed attempt: only an accepted one may take its place, or the line aborts.
+    ssh_failed = false
+    attempt = parse_regex(line, r'^Accepted (?:password|publickey|keyboard-interactive\S*) for (?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
+  }
+  if attempt == null {
+    abort "no_match"
+  }
+  ssh_attempt = object!(attempt)
+  # An SSH account name is case-sensitive and stays as written.
+  ssh_user = {"name": ssh_attempt.user}
+  ssh_ip = ssh_attempt.ip
+  if !(is_ipv4(ssh_ip) || is_ipv6(ssh_ip)) {
+    ssh_ip = ""
+  }
+  ssh = {"ip": ssh_ip}
+  ssh_port = to_int(ssh_attempt.port) ?? 0
+  if ssh_ip != "" && ssh_port > 0 && ssh_port < 65536 {
+    ssh.port = ssh_port
+  }
+  .src_endpoint = ssh
+  if computer != "" {
+    .dst_endpoint = {"hostname": computer}
+    .device = device
+    .metadata.profiles = ["host"]
+  }
+  .user = ssh_user
+  if ssh_failed {
+    .status_id = 2
+    .status = "Failure"
+    .severity_id = 2
+  } else {
+    .status_id = 1
+    .status = "Success"
+  }
 } else if powershell {
   class_uid = 1009
   # 4103 (module logging) carries the invocation in Payload, 4104 (script block logging) the script block text.
