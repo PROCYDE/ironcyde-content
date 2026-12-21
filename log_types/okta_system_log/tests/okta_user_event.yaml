@@ -25,7 +25,8 @@ expected:
   src_endpoint.hostname: WEB1
   src_endpoint.uid: guoEXAMPLEDEVICE0001
   src_endpoint.location.city: Example City
-  src_endpoint.location.country: Germany
+  src_endpoint.location.country: DE
+  src_endpoint.location.region: null
   src_endpoint.location.lat: 50.93
   src_endpoint.autonomous_system.number: 64512
   http_request.user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0

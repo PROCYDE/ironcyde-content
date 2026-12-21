@@ -67,7 +67,10 @@ if is_ipv4(client_ip) || is_ipv6(client_ip) {
   src.ip = client_ip
   # authentik's GeoIP and ASN enrichment of the client address.
   if is_object(ctx.geo) {
-    location = {"city": string(ctx.geo.city) ?? "", "country": string(ctx.geo.country) ?? "", "continent": string(ctx.geo.continent) ?? ""}
+    location = {"city": string(ctx.geo.city) ?? "", "country": string(ctx.geo.country) ?? ""}
+    # authentik has the continent's code, OCSF takes its name.
+    continents = {"AF": "Africa", "AN": "Antarctica", "AS": "Asia", "EU": "Europe", "NA": "North America", "OC": "Oceania", "SA": "South America"}
+    location.continent = get(continents, [string(ctx.geo.continent) ?? ""]) ?? null
     # Coordinates are numbers, with or without a fraction.
     if ctx.geo.lat != null && ctx.geo.long != null {
       lat = to_float(ctx.geo.lat) ?? null

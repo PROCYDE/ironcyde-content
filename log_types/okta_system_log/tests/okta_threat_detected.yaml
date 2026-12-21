@@ -19,7 +19,7 @@ expected:
     - actor: {user: {name: unknown, uid: unknown, full_name: unknown, type_id: 1, type: User}}
       src_endpoint:
         ip: 203.0.113.12
-        location: {city: Example City, country: Germany, region: Example State, lat: 50.93, long: 6.93}
+        location: {city: Example City, country: DE, lat: 50.93, long: 6.93}
       http_request: {user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0", uid: EXAMPLETRANSACTION02}
   actor: null
   metadata.profiles: [security_control]

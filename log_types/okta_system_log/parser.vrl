@@ -139,11 +139,80 @@ if session_uid != "" && session_uid != "unknown" {
 # The client: its address with Okta's geolocation and network details, and the device it reports. A device name
 # that is a host name is the endpoint's host name; any other is just its name.
 src = {}
+client_country = ""
+client_state = ""
 client_ip = to_string(client.ipAddress) ?? ""
 if is_ipv4(client_ip) || is_ipv6(client_ip) {
   src.ip = client_ip
   geo = if is_object(client.geographicalContext) { client.geographicalContext } else { {} }
-  location = {"city": to_string(geo.city) ?? "", "country": to_string(geo.country) ?? "", "region": to_string(geo.state) ?? ""}
+  location = {"city": to_string(geo.city) ?? ""}
+  # Okta names the country, OCSF takes its ISO 3166-1 code. The table is one string of |name=CODE| entries: searching
+  # it is several times cheaper than building an object of this size for every event. A name that is not in the
+  # table goes to unmapped.
+  country = strip_whitespace(to_string(geo.country) ?? "")
+  country_name = replace(replace(downcase(country), "&", "and"), r'^st\.? ', "saint ")
+  countries = "|andorra=AD|united arab emirates=AE|afghanistan=AF|antigua and barbuda=AG|anguilla=AI|albania=AL|armenia=AM" +
+    "|angola=AO|antarctica=AQ|argentina=AR|american samoa=AS|austria=AT|australia=AU|aruba=AW|aland islands=AX" +
+    "|åland=AX|åland islands=AX|azerbaijan=AZ|bosnia and herzegovina=BA|barbados=BB|bangladesh=BD|belgium=BE" +
+    "|burkina faso=BF|bulgaria=BG|bahrain=BH|burundi=BI|benin=BJ|saint barthelemy=BL|saint barthélemy=BL" +
+    "|bermuda=BM|brunei=BN|brunei darussalam=BN|bolivia=BO|bolivia, plurinational state of=BO" +
+    "|bonaire, sint eustatius and saba=BQ|bonaire, sint eustatius, and saba=BQ|caribbean netherlands=BQ|brazil=BR" +
+    "|bahamas=BS|the bahamas=BS|bhutan=BT|bouvet island=BV|botswana=BW|belarus=BY|belize=BZ|canada=CA" +
+    "|cocos (keeling) islands=CC|cocos islands=CC|congo - kinshasa=CD|congo, democratic republic of the=CD" +
+    "|congo, the democratic republic of the=CD|democratic republic of the congo=CD|dr congo=CD" +
+    "|central african republic=CF|congo=CG|congo - brazzaville=CG|congo republic=CG|republic of the congo=CG" +
+    "|switzerland=CH|cote d'ivoire=CI|côte d'ivoire=CI|ivory coast=CI|cook islands=CK|chile=CL|cameroon=CM" +
+    "|china=CN|colombia=CO|costa rica=CR|cuba=CU|cabo verde=CV|cape verde=CV|curacao=CW|curaçao=CW" +
+    "|christmas island=CX|cyprus=CY|czech republic=CZ|czechia=CZ|germany=DE|djibouti=DJ|denmark=DK|dominica=DM" +
+    "|dominican republic=DO|algeria=DZ|ecuador=EC|estonia=EE|egypt=EG|western sahara=EH|eritrea=ER|spain=ES" +
+    "|ethiopia=ET|finland=FI|fiji=FJ|falkland islands=FK|falkland islands (malvinas)=FK" +
+    "|federated states of micronesia=FM|micronesia=FM|micronesia, federated states of=FM|faroe islands=FO" +
+    "|france=FR|gabon=GA|great britain=GB|uk=GB|united kingdom=GB|grenada=GD|georgia=GE|french guiana=GF" +
+    "|guernsey=GG|ghana=GH|gibraltar=GI|greenland=GL|gambia=GM|the gambia=GM|guinea=GN|guadeloupe=GP" +
+    "|equatorial guinea=GQ|greece=GR|south georgia and south sandwich islands=GS" +
+    "|south georgia and the south sandwich islands=GS|guatemala=GT|guam=GU|guinea-bissau=GW|guyana=GY" +
+    "|hong kong=HK|hong kong sar china=HK|heard and mcdonald islands=HM|heard island and mcdonald islands=HM" +
+    "|honduras=HN|croatia=HR|haiti=HT|hungary=HU|indonesia=ID|ireland=IE|israel=IL|isle of man=IM|india=IN" +
+    "|british indian ocean territory=IO|iraq=IQ|iran=IR|iran, islamic republic of=IR|iceland=IS|italy=IT" +
+    "|jersey=JE|jamaica=JM|hashemite kingdom of jordan=JO|jordan=JO|japan=JP|kenya=KE|kyrgyzstan=KG|cambodia=KH" +
+    "|kiribati=KI|comoros=KM|saint kitts and nevis=KN|korea, democratic people's republic of=KP|north korea=KP" +
+    "|korea, republic of=KR|republic of korea=KR|south korea=KR|kuwait=KW|cayman islands=KY|kazakhstan=KZ" +
+    "|lao people's democratic republic=LA|laos=LA|lebanon=LB|saint lucia=LC|liechtenstein=LI|sri lanka=LK" +
+    "|liberia=LR|lesotho=LS|lithuania=LT|republic of lithuania=LT|luxembourg=LU|latvia=LV|libya=LY|morocco=MA" +
+    "|monaco=MC|moldova=MD|moldova, republic of=MD|republic of moldova=MD|montenegro=ME|saint martin=MF" +
+    "|saint martin (french part)=MF|madagascar=MG|marshall islands=MH|macedonia=MK|north macedonia=MK|mali=ML" +
+    "|burma=MM|myanmar=MM|myanmar (burma)=MM|mongolia=MN|macao=MO|macao sar china=MO|macau=MO" +
+    "|northern mariana islands=MP|martinique=MQ|mauritania=MR|montserrat=MS|malta=MT|mauritius=MU|maldives=MV" +
+    "|malawi=MW|mexico=MX|malaysia=MY|mozambique=MZ|namibia=NA|new caledonia=NC|niger=NE|norfolk island=NF" +
+    "|nigeria=NG|nicaragua=NI|netherlands=NL|netherlands (kingdom of the)=NL|the netherlands=NL|norway=NO" +
+    "|nepal=NP|nauru=NR|niue=NU|new zealand=NZ|oman=OM|panama=PA|peru=PE|french polynesia=PF|papua new guinea=PG" +
+    "|philippines=PH|pakistan=PK|poland=PL|saint pierre and miquelon=PM|pitcairn=PN|pitcairn islands=PN" +
+    "|puerto rico=PR|palestine=PS|palestine, state of=PS|palestinian territories=PS|portugal=PT|palau=PW" +
+    "|paraguay=PY|qatar=QA|reunion=RE|réunion=RE|romania=RO|serbia=RS|russia=RU|russian federation=RU|rwanda=RW" +
+    "|saudi arabia=SA|solomon islands=SB|seychelles=SC|sudan=SD|sweden=SE|singapore=SG|saint helena=SH" +
+    "|saint helena, ascension and tristan da cunha=SH|slovenia=SI|svalbard and jan mayen=SJ|slovakia=SK" +
+    "|sierra leone=SL|san marino=SM|senegal=SN|somalia=SO|suriname=SR|south sudan=SS|sao tome and principe=ST" +
+    "|são tomé and príncipe=ST|el salvador=SV|sint maarten=SX|sint maarten (dutch part)=SX|syria=SY" +
+    "|syrian arab republic=SY|eswatini=SZ|swaziland=SZ|turks and caicos islands=TC|chad=TD" +
+    "|french southern territories=TF|togo=TG|thailand=TH|tajikistan=TJ|tokelau=TK|east timor=TL|timor-leste=TL" +
+    "|turkmenistan=TM|tunisia=TN|tonga=TO|turkey=TR|turkiye=TR|türkiye=TR|trinidad and tobago=TT|tuvalu=TV" +
+    "|taiwan=TW|taiwan, province of china=TW|tanzania=TZ|tanzania, united republic of=TZ|ukraine=UA|uganda=UG" +
+    "|u.s. minor outlying islands=UM|u.s. outlying islands=UM|united states minor outlying islands=UM" +
+    "|united states=US|united states of america=US|usa=US|uruguay=UY|uzbekistan=UZ|holy see=VA|vatican city=VA" +
+    "|saint vincent and grenadines=VC|saint vincent and the grenadines=VC|venezuela=VE" +
+    "|venezuela, bolivarian republic of=VE|british virgin islands=VG|virgin islands, british=VG" +
+    "|u.s. virgin islands=VI|virgin islands, u.s.=VI|viet nam=VN|vietnam=VN|vanuatu=VU|wallis and futuna=WF" +
+    "|samoa=WS|yemen=YE|mayotte=YT|south africa=ZA|zambia=ZM|zimbabwe=ZW|"
+  entry = split(countries, "|" + country_name + "=", 2)
+  if length(entry) == 2 {
+    location.country = slice!(entry[1], 0, 2)
+  } else if match(country, r'^[A-Z]{2}$') {
+    location.country = country
+  } else {
+    client_country = country
+  }
+  # The state is a name too, and OCSF's region is an ISO 3166-2 code.
+  client_state = to_string(geo.state) ?? ""
   # Coordinates are numbers, with or without a fraction.
   if geo.geolocation.lat != null && geo.geolocation.lon != null {
     lat = to_float(geo.geolocation.lat) ?? null
@@ -154,7 +223,7 @@ if is_ipv4(client_ip) || is_ipv6(client_ip) {
     }
   }
   location = compact(location)
-  if exists(location.city) || exists(location.country) || exists(location.region) {
+  if exists(location.city) || exists(location.country) {
     src.location = location
   }
   as_org = to_string(sec_ctx.asOrg) ?? ""
@@ -201,6 +270,8 @@ metadata = {
 }
 unmapped = {
   "legacy_event_type": to_string(raw.legacyEventType) ?? "",
+  "client_country": client_country,
+  "client_state": client_state,
   "client_zone": to_string(client.zone) ?? "",
   "client_device": to_string(client.device) ?? "",
   "client_os": to_string(client.userAgent.os) ?? "",
