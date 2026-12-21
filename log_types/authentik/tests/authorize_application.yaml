@@ -16,6 +16,7 @@ expected:
   src_endpoint.ip: 2001:db8:3f41:1000:4bb9:dce9:c93a:b2a6
   src_endpoint.location.city: Example City
   src_endpoint.location.country: DE
+  src_endpoint.location.continent: Europe
   src_endpoint.location.lat: 50.9318
   src_endpoint.autonomous_system.number: 64512
   src_endpoint.autonomous_system.name: Example ISP AG

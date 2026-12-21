@@ -1,0 +1,8 @@
+# A location with a state alone: OCSF has no attribute for its name, so the endpoint gets no location.
+raw_sample: '{"actor":{"id":"00uEXAMPLEUSER000001","type":"User","alternateId":"alice@example.com","displayName":"Alice Example"},"client":{"ipAddress":"203.0.113.12","geographicalContext":{"state":"Example State"}},"displayMessage":"User login to Okta","eventType":"user.session.start","outcome":{"result":"SUCCESS"},"published":"2026-10-15T09:44:48.000Z","severity":"INFO","uuid":"00000000-0000-4000-8000-000000000054"}'
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  src_endpoint.ip: 203.0.113.12
+  src_endpoint.location: null
+  metadata.profiles: []
