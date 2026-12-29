@@ -1,6 +1,6 @@
 ---
-# Only a title: no device, no evidence, an Unknown severity and no profile.
-raw_sample: '{"Title":"Test alert","Timestamp":"not a time"}'
+# Only a title and no time: no device, no evidence, an Unknown severity and no profile.
+raw_sample: '{"Title":"Test alert"}'
 expected:
   class_uid: 2004
   type_uid: 200401

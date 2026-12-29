@@ -10,12 +10,19 @@
 #   4103, 4104 -> Script Activity (1009): Execute
 #   4697 -> Windows Service Activity (201004, Windows extension): Create
 #   4662 on a DS object with Control Access (0x100) -> Entity Management (3004): Read, the replication
-#     read behind DCSync; every other 4662 is routine object access and rejected
+#     read behind DCSync; routine object access is ignored, a permission change fails
 #   4720 -> User Management (3007): Create;  4728 -> Group Management (3006): Add User
 #   4 on the OpenSSH/Operational channel -> Authentication (3002): Logon, from sshd's own words
-# Fail closed: any other event ID is rejected, so unknown events never become fake authentications.
-# Also rejected: a 4662 that is not the DS Control Access read, an OpenSSH line that records no
-# authentication outcome (banners, disconnects, key exchange), and an eid 4 on any other channel.
+#   4698 to 4702 -> Scheduled Job Activity (1006): Create, Delete, Enable, Disable, Update
+#   5140 -> File Hosting Activity (6006): Open;  5145 -> Access Check
+#   4770 -> Authentication: Service Ticket Renew;  4771 -> Authentication: Preauth, Failure
+#   4798, 4799, 5379, 5382 -> Entity Management (3004): Read, for group memberships and stored credentials
+#   7036, 7040, 7045 of the Service Control Manager -> Windows Service Activity: Start, Stop, Reconfigure, Create
+#   1102, and 104 of the event log service -> Event Log Activity (1008): Clear;  521 -> Other, a failed write
+# Ignored: the operational events in the table "noise" below, by provider and ID, routine directory access (4662), and
+# OpenSSH's server start, debug and connection lines.
+# Any other event fails with its ID, and any other OpenSSH line fails too, so that a gap in the mapping stays visible,
+# and an unknown event never becomes a fake authentication.
 # The computer that logged the event is the device (host profile where the class asks for it). Host, domain and
 # account names are lowercased, as Windows treats them case-insensitively.
 
@@ -28,7 +35,7 @@ if .EventID != null || .event_data != null || .EventData != null || .channel != 
 }
 }
 if !is_object(raw) {
-abort "no_match"
+abort "not a Windows event record"
 }
 ed = {}
 if is_object(raw.event_data) {
@@ -49,7 +56,7 @@ if eid == 0 && wevt > 0 && wevt < 100000 {
 # Fluent Bit winevtlog sends the event data as a positional list (StringInserts) without names.
 # Name the values by the event template's field order, so the rest of the parser works unchanged.
 if ed == {} && is_array(raw.StringInserts) {
-    field_names = get({"4624": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "LogonGuid", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort", "ImpersonationLevel", "RestrictedAdminMode", "TargetOutboundUserName", "TargetOutboundDomainName", "VirtualAccount", "TargetLinkedLogonId", "ElevatedToken", "RemoteCredentialGuard"], "4625": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "Status", "FailureReason", "SubStatus", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4634": ["TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType"], "4648": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "LogonGuid", "TargetUserName", "TargetDomainName", "TargetLogonGuid", "TargetServerName", "TargetInfo", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4672": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"], "4688": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "NewProcessId", "NewProcessName", "TokenElevationType", "ProcessId", "CommandLine", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "ParentProcessName", "MandatoryLabel"], "4768": ["TargetUserName", "TargetDomainName", "TargetSid", "ServiceName", "ServiceSid", "TicketOptions", "Status", "TicketEncryptionType", "PreAuthType", "IpAddress", "IpPort", "CertIssuerName", "CertSerialNumber", "CertThumbprint"], "4769": ["TargetUserName", "TargetDomainName", "ServiceName", "ServiceSid", "TicketOptions", "TicketEncryptionType", "IpAddress", "IpPort", "Status", "LogonGuid", "TransmittedServices"], "4776": ["PackageName", "TargetUserName", "Workstation", "Status"], "5156": ["ProcessID", "Application", "Direction", "SourceAddress", "SourcePort", "DestAddress", "DestPort", "Protocol", "FilterRTID", "LayerName", "LayerRTID", "RemoteUserID", "RemoteMachineID"], "4103": ["ContextInfo", "UserData", "Payload"], "4104": ["MessageNumber", "MessageTotal", "ScriptBlockText", "ScriptBlockId", "Path"], "4697": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ServiceName", "ServiceFileName", "ServiceType", "ServiceStartType", "ServiceAccount"], "4662": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ObjectServer", "ObjectType", "ObjectName", "OperationType", "HandleId", "AccessList", "AccessMask", "Properties", "AdditionalInfo", "AdditionalInfo2"], "4720": ["TargetUserName", "TargetDomainName", "TargetUserSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList", "SamAccountName", "DisplayName", "UserPrincipalName", "HomeDirectory", "HomePath", "ScriptPath", "ProfilePath", "UserWorkstations", "PasswordLastSet", "PasswordExpires", "PrimaryGroupId", "AllowedToDelegateTo", "OldUacValue", "NewUacValue", "UserAccountControl", "UserParameters", "SidHistory", "LogonHours"], "4728": ["MemberName", "MemberSid", "TargetUserName", "TargetDomainName", "TargetUserSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"]}, [to_string(eid)]) ?? []
+    field_names = get({"4624": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "LogonGuid", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort", "ImpersonationLevel", "RestrictedAdminMode", "TargetOutboundUserName", "TargetOutboundDomainName", "VirtualAccount", "TargetLinkedLogonId", "ElevatedToken", "RemoteCredentialGuard"], "4625": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetUserSid", "TargetUserName", "TargetDomainName", "Status", "FailureReason", "SubStatus", "LogonType", "LogonProcessName", "AuthenticationPackageName", "WorkstationName", "TransmittedServices", "LmPackageName", "KeyLength", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4634": ["TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "LogonType"], "4648": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "LogonGuid", "TargetUserName", "TargetDomainName", "TargetLogonGuid", "TargetServerName", "TargetInfo", "ProcessId", "ProcessName", "IpAddress", "IpPort"], "4672": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"], "4688": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "NewProcessId", "NewProcessName", "TokenElevationType", "ProcessId", "CommandLine", "TargetUserSid", "TargetUserName", "TargetDomainName", "TargetLogonId", "ParentProcessName", "MandatoryLabel"], "4768": ["TargetUserName", "TargetDomainName", "TargetSid", "ServiceName", "ServiceSid", "TicketOptions", "Status", "TicketEncryptionType", "PreAuthType", "IpAddress", "IpPort", "CertIssuerName", "CertSerialNumber", "CertThumbprint"], "4769": ["TargetUserName", "TargetDomainName", "ServiceName", "ServiceSid", "TicketOptions", "TicketEncryptionType", "IpAddress", "IpPort", "Status", "LogonGuid", "TransmittedServices"], "4776": ["PackageName", "TargetUserName", "Workstation", "Status"], "5156": ["ProcessID", "Application", "Direction", "SourceAddress", "SourcePort", "DestAddress", "DestPort", "Protocol", "FilterRTID", "LayerName", "LayerRTID", "RemoteUserID", "RemoteMachineID"], "4103": ["ContextInfo", "UserData", "Payload"], "4104": ["MessageNumber", "MessageTotal", "ScriptBlockText", "ScriptBlockId", "Path"], "4697": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ServiceName", "ServiceFileName", "ServiceType", "ServiceStartType", "ServiceAccount"], "4662": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ObjectServer", "ObjectType", "ObjectName", "OperationType", "HandleId", "AccessList", "AccessMask", "Properties", "AdditionalInfo", "AdditionalInfo2"], "4720": ["TargetUserName", "TargetDomainName", "TargetUserSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList", "SamAccountName", "DisplayName", "UserPrincipalName", "HomeDirectory", "HomePath", "ScriptPath", "ProfilePath", "UserWorkstations", "PasswordLastSet", "PasswordExpires", "PrimaryGroupId", "AllowedToDelegateTo", "OldUacValue", "NewUacValue", "UserAccountControl", "UserParameters", "SidHistory", "LogonHours"], "4698": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TaskName", "TaskContent"], "4699": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TaskName", "TaskContent"], "4700": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TaskName", "TaskContent"], "4701": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TaskName", "TaskContent"], "4702": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TaskName", "TaskContentNew"], "4770": ["TargetUserName", "TargetDomainName", "ServiceName", "ServiceSid", "TicketOptions", "TicketEncryptionType", "IpAddress", "IpPort"], "4771": ["TargetUserName", "TargetSid", "ServiceName", "TicketOptions", "Status", "PreAuthType", "IpAddress", "IpPort", "CertIssuerName", "CertSerialNumber", "CertThumbprint"], "4798": ["TargetUserName", "TargetDomainName", "TargetSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "CallerProcessId", "CallerProcessName"], "4799": ["TargetUserName", "TargetDomainName", "TargetSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "CallerProcessId", "CallerProcessName"], "5140": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ObjectType", "IpAddress", "IpPort", "ShareName", "ShareLocalPath", "AccessMask", "AccessList"], "5145": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "ObjectType", "IpAddress", "IpPort", "ShareName", "ShareLocalPath", "RelativeTargetName", "AccessMask", "AccessList", "AccessReason"], "5379": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "TargetName", "Type", "CountOfCredentialsReturned", "ReadOperation", "ReturnCode", "ProcessCreationTime", "ClientProcessId"], "5382": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "SchemaFriendlyName", "Schema", "Resource", "Identity", "PackageSid", "Flags", "ReturnCode", "ProcessCreationTime", "ClientProcessId"], "7036": ["param1", "param2", "Binary"], "7040": ["param1", "param2", "param3", "param4"], "7045": ["ServiceName", "ImagePath", "ServiceType", "StartType", "AccountName"], "1102": ["SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId"], "104": ["SubjectUserName", "SubjectDomainName", "Channel", "BackupPath"], "521": ["StatusCode", "CrashOnAuditFail", "FailedAudits"], "4728": ["MemberName", "MemberSid", "TargetUserName", "TargetDomainName", "TargetUserSid", "SubjectUserSid", "SubjectUserName", "SubjectDomainName", "SubjectLogonId", "PrivilegeList"]}, [to_string(eid)]) ?? []
     inserts = array(raw.StringInserts) ?? []
     for_each(array(field_names) ?? []) -> |i, n| {
         v = get(inserts, [i]) ?? null
@@ -67,25 +74,99 @@ if computer == "" {
   computer = downcase(to_string(raw.host) ?? "")
 }
 
-powershell = eid == 4103 || eid == 4104
 log_name = to_string(raw.channel) ?? ""
 if log_name == "" {
   log_name = to_string(raw.Channel) ?? ""
 }
+powershell_channel = log_name == "Microsoft-Windows-PowerShell/Operational" || log_name == "PowerShellCore/Operational"
+powershell = (eid == 4103 || eid == 4104) && (log_name == "" || powershell_channel)
 if log_name == "" {
   log_name = if powershell { "Microsoft-Windows-PowerShell/Operational" } else if eid == 10 { "Microsoft-Windows-Sysmon/Operational" } else { "Security" }
 }
 
-known = includes([4688, 4672, 4624, 4625, 4634, 4768, 4769, 5156, 4103, 4104, 4776, 4648, 4697, 4662, 4720, 4728], eid)
+log_provider = to_string(raw.provider_name) ?? ""
+if log_provider == "" {
+  log_provider = to_string(raw.ProviderName) ?? ""
+}
+
+# Each channel numbers its events on its own, so an ID counts only together with its channel or provider.
+security_ids = [4688, 4672, 4624, 4625, 4634, 4768, 4769, 4770, 4771, 5156, 4776, 4648, 4697, 4662, 4720, 4728, 4698, 4699, 4700, 4701, 4702, 4798, 4799, 5140, 5145, 5379, 5382, 1102, 521]
+security_channel = downcase(log_name) == "security"
+service_control = includes([7036, 7040, 7045], eid) && log_provider == "Service Control Manager"
+log_cleared = (eid == 1102 && security_channel) || (eid == 104 && log_provider == "Microsoft-Windows-Eventlog")
+known = powershell || service_control || log_cleared || (security_channel && includes(security_ids, eid))
 if eid == 10 && (to_string(ed.SourceImage) ?? "") != "" {
   known = true
 }
-# An eid 4 is only OpenSSH's when the record comes from its channel.
 if eid == 4 && log_name == "OpenSSH/Operational" {
   known = true
 }
 if !known {
-  abort "no_match"
+  if security_channel && eid == 0 {
+    abort "no event ID"
+  }
+  if security_channel {
+    abort "unsupported Security event ID " + to_string(eid)
+  }
+  # Known events without security value, by provider and ID. Add only events whose meaning is known, never a whole
+  # channel: the System and Application logs also carry events worth mapping.
+  noise = {
+    "Microsoft-Windows-Security-SPP 16384": "software licensing",
+    "Microsoft-Windows-Security-SPP 16394": "software licensing",
+    "Microsoft-Windows-GroupPolicy 1500": "Group Policy applied",
+    "Microsoft-Windows-GroupPolicy 1501": "Group Policy applied",
+    "Microsoft-Windows-GroupPolicy 1502": "Group Policy applied",
+    "Microsoft-Windows-GroupPolicy 1503": "Group Policy applied",
+    "SceCli 1704": "Group Policy applied",
+    "Microsoft-Windows-WindowsUpdateClient 19": "Windows Update progress",
+    "Microsoft-Windows-WindowsUpdateClient 20": "Windows Update progress",
+    "Microsoft-Windows-WindowsUpdateClient 43": "Windows Update progress",
+    "Microsoft-Windows-WindowsUpdateClient 44": "Windows Update progress",
+    "ESENT 102": "database engine maintenance",
+    "ESENT 103": "database engine maintenance",
+    "ESENT 105": "database engine maintenance",
+    "ESENT 325": "database engine maintenance",
+    "ESENT 508": "database engine maintenance",
+    "ESENT 510": "database engine maintenance",
+    "NTDS ISAM 700": "database engine maintenance",
+    "NTDS ISAM 701": "database engine maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 1162": "directory service maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 2041": "directory service maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 3027": "directory service maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 3033": "directory service maintenance",
+    "Microsoft-Windows-Directory-Services-SAM 16647": "directory service maintenance",
+    "Microsoft-Windows-Directory-Services-SAM 16648": "directory service maintenance",
+    "LsaSrv 6148": "directory service maintenance",
+    "qemu-ga 1": "guest agent ping",
+    "Virtual Disk Service 3": "background service status",
+    "Virtual Disk Service 4": "background service status",
+    "VSS 8224": "background service status",
+    "edgeupdate 0": "background service status",
+    "Microsoft-Windows-Defrag 258": "storage optimization",
+    "Microsoft-Windows-Defrag 262": "storage optimization",
+    "Microsoft-Windows-Time-Service 50": "time service status",
+    "Microsoft-Windows-Time-Service 139": "time service status",
+    "Microsoft-Windows-Time-Service 142": "time service status",
+    "Microsoft-Windows-Kernel-General 24": "time service status",
+    "Microsoft-Windows-Kernel-General 16": "registry hive maintenance",
+    "EventLog 6013": "system uptime",
+    "Microsoft-Windows-DNS-Client 8014": "DNS registration",
+    "Windows Error Reporting 1001": "error report",
+    "System Restore 8216": "restore point skipped",
+    "Microsoft-Windows-PowerShell 40961": "PowerShell start-up",
+    "Microsoft-Windows-PowerShell 40962": "PowerShell start-up",
+    "Microsoft-Windows-PowerShell 53504": "PowerShell start-up",
+    "Microsoft-Windows-PowerShell 4100": "PowerShell error message",
+  }
+  reason = get(noise, [log_provider + " " + to_string(eid)]) ?? null
+  if is_string(reason) {
+    abort "ignored: " + string!(reason)
+  }
+  source = log_provider
+  if source == "" {
+    source = log_name
+  }
+  abort "unsupported event ID " + to_string(eid) + " of " + source
 }
 
 msg = to_string(raw.Message) ?? ""
@@ -108,10 +189,6 @@ if record_uid == "" {
 if record_uid == "" {
   record_uid = to_string(raw.RecordNumber) ?? ""
 }
-log_provider = to_string(raw.provider_name) ?? ""
-if log_provider == "" {
-  log_provider = to_string(raw.ProviderName) ?? ""
-}
 if log_provider == "" {
   log_provider = if powershell { "Microsoft-Windows-PowerShell" } else if eid == 10 { "Microsoft-Windows-Sysmon" } else if eid == 4 { "sshd" } else { "Microsoft-Windows-Security-Auditing" }
 }
@@ -125,6 +202,8 @@ time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? parse_timestamp(original_time, format: "%Y-%m-%d %H:%M:%S %z") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 # Windows writes "-" for an empty value. Names are lowercased; SIDs and IDs are not.
@@ -160,6 +239,60 @@ metadata = {
   "original_time": original_time,
   "product": {"name": "Windows", "vendor_name": "Microsoft"},
   "profiles": [],
+}
+
+# Who caused the event: the subject with its logon session and, where the event names it, the calling process.
+# actor is required in several classes; an event that names no account names none.
+acting = {"user": {"name": "unknown"}}
+if has_subject {
+  acting.user = subject
+}
+subject_logon = to_string(ed.SubjectLogonId) ?? ""
+if subject_logon != "" && subject_logon != "-" {
+  acting.session = {"uid": subject_logon}
+}
+caller_pid_raw = to_string(ed.CallerProcessId) ?? ""
+if caller_pid_raw == "" {
+  caller_pid_raw = to_string(ed.ClientProcessId) ?? ""
+}
+caller_pid = parse_int(caller_pid_raw) ?? 0
+if caller_pid > 0 {
+  acting.process = {"pid": caller_pid}
+  caller_path = to_string(ed.CallerProcessName) ?? ""
+  if caller_path != "" && caller_path != "-" {
+    caller_name = string(split(caller_path, "\\")[-1]) ?? caller_path
+    acting.process.name = caller_name
+    acting.process.file = {"name": caller_name, "path": caller_path, "type_id": 1}
+  }
+}
+
+# The outcome of an audited access is a keyword of the Security channel: 0x8010000000000000 is Audit Failure.
+keywords = downcase(encode_json(raw.Keywords))
+outcome_id = 1
+outcome = "Success"
+if match(keywords, r'^"0x[0-9a-f]*[13][0-9a-f]{13}"$') || contains(keywords, "audit failure") {
+  outcome_id = 2
+  outcome = "Failure"
+}
+
+# The program file of an installed service (4697, 7045): a quoted path as written, else the text up to the first .exe,
+# .sys or .dll that ends the value or is followed by a space. Anything else (an unquoted path with spaces and no such
+# extension) is left out rather than guessed; the full value stays in cmd_line.
+service_file = null
+service_cmd = to_string(ed.ServiceFileName) ?? ""
+if service_cmd == "" {
+  service_cmd = to_string(ed.ImagePath) ?? ""
+}
+quoted = parse_regex(service_cmd, r'^"(?P<path>[^"]+)"') ?? {}
+# string(), not to_string(): to_string(null) is "" and would never fall through
+service_path = string(quoted.path) ?? ""
+if service_path == "" {
+  plain = parse_regex(service_cmd, r'(?i)^(?P<path>[^"]+?\.(exe|sys|dll))(\s|$)') ?? {}
+  service_path = string(plain.path) ?? ""
+}
+if service_path != "" {
+  service_file_name = string(split(service_path, "\\")[-1]) ?? service_path
+  service_file = {"name": service_file_name, "path": service_path, "type_id": 1}
 }
 
 class_uid = 3002
@@ -266,7 +399,7 @@ if eid == 4688 || eid == 10 {
     dst_ip = ""
   }
   if src_ip == "" && dst_ip == "" {
-    abort "no_match"
+    abort "no valid source or destination address"
   }
   src = {"ip": src_ip}
   src_port = to_int(ed.SourcePort) ?? 0
@@ -316,20 +449,8 @@ if eid == 4688 || eid == 10 {
   if !exists(service.name) {
     service.name = "unknown"
   }
-  # The service's program file, for the graph and for search: a quoted path as written, else the text up to the first
-  # .exe, .sys or .dll that ends the value or is followed by a space. Anything else (an unquoted path with spaces and
-  # no such extension) is left out rather than guessed; the full value stays in cmd_line.
-  service_cmd = to_string(service.cmd_line) ?? ""
-  quoted = parse_regex(service_cmd, r'^"(?P<path>[^"]+)"') ?? {}
-  # string(), not to_string(): to_string(null) is "" and would never fall through
-  service_path = string(quoted.path) ?? ""
-  if service_path == "" {
-    plain = parse_regex(service_cmd, r'(?i)^(?P<path>[^"]+?\.(exe|sys|dll))(\s|$)') ?? {}
-    service_path = string(plain.path) ?? ""
-  }
-  if service_path != "" {
-    service_file_name = string(split(service_path, "\\")[-1]) ?? service_path
-    service.service_file = {"name": service_file_name, "path": service_path, "type_id": 1}
+  if service_file != null {
+    service.service_file = service_file
   }
   # ServiceType (hex): 0x1 kernel driver, 0x2 file system driver, 0x10 own process, 0x20 share process; 0x100 on top
   # marks an interactive service. OCSF: 1, 2, 3 (own process), 4 (share process), 99 (other, value kept as text).
@@ -377,6 +498,237 @@ if eid == 4688 || eid == 10 {
   }
   .actor = actor
   .device = device
+} else if includes([4698, 4699, 4700, 4701, 4702], eid) {
+  # A scheduled task was created, deleted, enabled, disabled or updated. The event carries the task as XML.
+  class_uid = 1006
+  activity_id = int(get({"4698": 1, "4699": 3, "4700": 4, "4701": 5, "4702": 2}, [to_string(eid)]) ?? 99) ?? 99
+  task_xml = to_string(ed.TaskContentNew) ?? ""
+  if task_xml == "" {
+    task_xml = to_string(ed.TaskContent) ?? ""
+  }
+  job = {"name": to_string(ed.TaskName) ?? "", "type_id": 1, "type": "Task Scheduler"}
+  # The first action's program. A task may instead call a COM handler, which names no program.
+  action = parse_regex(task_xml, r'<Command>(?P<path>[^<]+)</Command>') ?? {}
+  action_path = replace(string(action.path) ?? "", "\"", "")
+  if action_path != "" {
+    action_name = string(split(action_path, "\\")[-1]) ?? action_path
+    job.file = {"name": action_name, "type_id": 1}
+    if contains(action_path, "\\") {
+      job.file.path = action_path
+    }
+  }
+  .job = job
+  .actor = acting
+  .device = device
+  .status_id = outcome_id
+  .status = outcome
+  .unmapped = {"task_content": task_xml}
+} else if eid == 5140 || eid == 5145 {
+  # A network share was opened (5140), or access to one of its files was checked (5145).
+  class_uid = 6006
+  activity_id = if eid == 5140 { 14 } else { 17 }
+  .metadata.profiles = ["host"]
+  share = to_string(ed.ShareName) ?? ""
+  share_name = string(split(share, "\\")[-1]) ?? share
+  # "\??\C:\Shares\data" is the object manager's form of C:\Shares\data.
+  share_path = replace(to_string(ed.ShareLocalPath) ?? "", "\\??\\", "", count: 1)
+  if share_path == "-" {
+    share_path = ""
+  }
+  relative = to_string(ed.RelativeTargetName) ?? ""
+  if relative == "-" || relative == "\\" {
+    relative = ""
+  }
+  # IPC$ holds named pipes, every other share a folder.
+  pipe = upcase(share_name) == "IPC$"
+  .share = share
+  .share_type_id = if pipe { 2 } else { 1 }
+  .share_type = if pipe { "Pipe" } else { "File" }
+  file = {"name": share_name, "path": share_path, "type_id": 2}
+  if relative != "" {
+    file.name = string(split(relative, "\\")[-1]) ?? relative
+    # The event does not say whether the target is a file or a folder.
+    file.type_id = if pipe { 6 } else { 0 }
+    file.path = relative
+    if share_path != "" {
+      file.path = share_path + "\\" + relative
+    }
+  }
+  if file.name == "" {
+    file.name = "unknown"
+  }
+  .file = file
+  # src_endpoint is required, so a record without an address names none.
+  client_ip = to_string(ed.IpAddress) ?? ""
+  if starts_with(client_ip, "::ffff:") {
+    client_ip = replace(client_ip, "::ffff:", "", count: 1)
+  }
+  client = {"name": "unknown"}
+  if is_ipv4(client_ip) || is_ipv6(client_ip) {
+    client = {"ip": client_ip}
+    client_port = to_int(ed.IpPort) ?? 0
+    if client_port > 0 && client_port < 65536 {
+      client.port = client_port
+    }
+  }
+  .src_endpoint = client
+  if computer != "" {
+    .dst_endpoint = {"hostname": computer}
+  }
+  access_mask = parse_int(to_string(ed.AccessMask) ?? "") ?? 0
+  if access_mask > 0 {
+    .access_mask = access_mask
+  }
+  # The rights as message IDs ("%%4416"), in the words Windows shows for them.
+  rights = []
+  for_each(split(to_string(ed.AccessList) ?? "", r'\s+')) -> |_i, code| {
+    if code != "" && code != "-" {
+      right = get({"%%1537": "DELETE", "%%1538": "READ_CONTROL", "%%1539": "WRITE_DAC", "%%1540": "WRITE_OWNER", "%%1541": "SYNCHRONIZE", "%%4416": "ReadData", "%%4417": "WriteData", "%%4418": "AppendData", "%%4419": "ReadEA", "%%4420": "WriteEA", "%%4421": "Execute", "%%4422": "DeleteChild", "%%4423": "ReadAttributes", "%%4424": "WriteAttributes"}, [code]) ?? null
+      rights = push(rights, string(right) ?? code)
+    }
+  }
+  if length(rights) > 0 {
+    .access_list = rights
+  }
+  .actor = acting
+  .device = device
+  .status_id = outcome_id
+  .status = outcome
+} else if includes([4798, 4799, 5379, 5382], eid) {
+  # Someone read which local groups a user is in (4798), who is in a local group (4799), or stored credentials.
+  class_uid = 3004
+  activity_id = 2
+  if computer != "" {
+    .device = device
+    .metadata.profiles = ["host"]
+  }
+  .actor = acting
+  .status_id = outcome_id
+  .status = outcome
+  read_target = {"name": "unknown"}
+  if has_target {
+    read_target = target
+  }
+  if eid == 4798 {
+    .entity = {"type_id": 2, "type": "User", "user": read_target}
+  } else if eid == 4799 {
+    .entity = {"type_id": 3, "type": "Group", "group": read_target}
+  } else {
+    credential = to_string(ed.TargetName) ?? ""
+    if credential == "" {
+      credential = to_string(ed.Resource) ?? ""
+    }
+    # A read of all credentials names none.
+    if credential == "" || credential == "-" {
+      credential = "unknown"
+    }
+    .entity = {"name": credential, "type_id": 99, "type": "Credential"}
+    # An NTSTATUS as a number, 0 for success; 3221226021 (0xc0000225) is "not found".
+    return_code = to_int(ed.ReturnCode) ?? 0
+    if return_code != 0 {
+      .status_id = 2
+      .status = "Failure"
+      .status_code = to_string(return_code)
+    }
+    .unmapped = {"identity": to_string(ed.Identity) ?? "", "schema": to_string(ed.SchemaFriendlyName) ?? "", "read_operation": to_string(ed.ReadOperation) ?? "", "credentials_returned": to_string(ed.CountOfCredentialsReturned) ?? ""}
+  }
+} else if service_control {
+  class_uid = 201004
+  .device = device
+  # The Service Control Manager reports the change itself; only 7045 is also logged with its account (4697).
+  .actor = {"process": {"name": "services.exe", "uid": string(%ironcyde.event_id) ?? ""}}
+  service = {"service_start_type_id": 0, "service_start_type": "Unknown"}
+  start_types = {"boot start": [1, "Boot"], "system start": [2, "System"], "auto start": [3, "Auto"], "demand start": [4, "Demand"], "disabled": [5, "Disabled"]}
+  if eid == 7036 {
+    # Binary is the UTF-16 text "<service key>/<state number>", the same in every display language.
+    service.name = to_string(ed.param1) ?? ""
+    state = downcase(to_string(ed.param2) ?? "")
+    binary = replace(decode_base16(to_string(ed.Binary) ?? "") ?? "", "\0", "")
+    key = parse_regex(binary, r'^(?P<name>.+)/(?P<state>\d)$') ?? {}
+    if is_string(key.name) {
+      service.uid = key.name
+      state = string(key.state) ?? ""
+    }
+    activity_id = int(get({"1": 4, "stopped": 4, "4": 3, "running": 3, "7": 5, "paused": 5}, [state]) ?? 99) ?? 99
+    if activity_id == 99 {
+      .activity_name = state
+    }
+  } else if eid == 7040 {
+    activity_id = 2
+    service.name = to_string(ed.param1) ?? ""
+    service.uid = to_string(ed.param4) ?? ""
+    previous = service
+    new_start = to_string(ed.param3) ?? ""
+    old_start = to_string(ed.param2) ?? ""
+    new_type = array(get(start_types, [new_start]) ?? null) ?? [99, new_start]
+    old_type = array(get(start_types, [old_start]) ?? null) ?? [99, old_start]
+    service.service_start_type_id = new_type[0]
+    service.service_start_type = new_type[1]
+    previous.service_start_type_id = old_type[0]
+    previous.service_start_type = old_type[1]
+    if previous.name == "" {
+      previous.name = "unknown"
+    }
+    .prev_win_service = previous
+  } else {
+    activity_id = 1
+    service.name = to_string(ed.ServiceName) ?? ""
+    service.cmd_line = to_string(ed.ImagePath) ?? ""
+    service.service_start_name = to_string(ed.AccountName) ?? ""
+    if service_file != null {
+      service.service_file = service_file
+    }
+    start = array(get(start_types, [to_string(ed.StartType) ?? ""]) ?? null) ?? [99, to_string(ed.StartType) ?? ""]
+    service.service_start_type_id = start[0]
+    service.service_start_type = start[1]
+    kind = to_string(ed.ServiceType) ?? ""
+    if kind == "kernel mode driver" {
+      service.service_type_id = 1
+      service.service_type = "Kernel Driver"
+    } else if kind == "file system driver" {
+      service.service_type_id = 2
+      service.service_type = "File System Driver"
+    } else if kind != "" {
+      # "user mode service" does not say whether the service shares its process.
+      service.service_type_id = 99
+      service.service_type = kind
+    }
+  }
+  # name is required; an event that names no service names none.
+  if service.name == "" {
+    service.name = "unknown"
+  }
+  .win_service = service
+  .status_id = 1
+  .status = "Success"
+} else if log_cleared || eid == 521 {
+  # The event log itself: cleared (1102 the Security log, 104 any other), or unable to write (521).
+  class_uid = 1008
+  .device = device
+  if has_subject {
+    .actor = {"user": subject}
+  }
+  .log_type_id = 1
+  .log_type = "OS"
+  .log_name = log_name
+  if eid == 521 {
+    activity_id = 99
+    .activity_name = "Write"
+    .status_id = 2
+    .status = "Failure"
+    .status_code = to_string(ed.StatusCode) ?? ""
+    .severity_id = 3
+  } else {
+    activity_id = 1
+    .status_id = 1
+    .status = "Success"
+    # Clearing a log removes evidence and is rare in normal operation.
+    .severity_id = 3
+    cleared = to_string(ed.Channel) ?? ""
+    if cleared != "" {
+      .log_name = cleared
+    }
+  }
 } else if eid == 4720 {
   # A user account was created: the new account is the event's user, the operator its actor. The
   # account's AD attributes have no OCSF home and stay in unmapped, the source's placeholders included.
@@ -454,12 +806,26 @@ if eid == 4688 || eid == 10 {
   }
 } else if eid == 4662 {
   # An operation on a directory object. Only a Control Access read of a DS object is mapped - the
-  # replication read behind DCSync, whose access mask carries 0x100; routine object access aborts.
+  # replication read behind DCSync, whose access mask carries 0x100; routine object access is ignored.
+  # Without an object server or a readable mask nobody can tell the two apart, so such an event fails.
   # The 0x100 bit is extracted arithmetically, as a % expression would read like metadata access.
-  mask = parse_int(to_string(ed.AccessMask) ?? "") ?? 0
+  object_server = downcase(to_string(ed.ObjectServer) ?? "")
+  if object_server == "" {
+    abort "no object server"
+  }
+  mask = parse_int(to_string(ed.AccessMask) ?? "") ?? -1
+  if mask < 0 {
+    abort "unreadable access mask"
+  }
   control_access = to_int(mask / 256) - 2 * to_int(mask / 512)
-  if downcase(to_string(ed.ObjectServer) ?? "") != "ds" || control_access != 1 {
-    abort "no_match"
+  if object_server != "ds" || control_access != 1 {
+    # WRITE_DAC (0x40000) and WRITE_OWNER (0x80000) change who may do what, such as granting replication rights.
+    write_dac = to_int(mask / 262144) - 2 * to_int(mask / 524288)
+    write_owner = to_int(mask / 524288) - 2 * to_int(mask / 1048576)
+    if write_dac == 1 || write_owner == 1 {
+      abort "unsupported permission change on a directory object"
+    }
+    abort "ignored: routine directory object access"
   }
   class_uid = 3004
   activity_id = 2
@@ -492,7 +858,7 @@ if eid == 4688 || eid == 10 {
   }
 } else if eid == 4 {
   # OpenSSH/Operational: sshd's own words. Only lines that record an authentication outcome are
-  # mapped; banners, disconnects and key-exchange lines abort.
+  # mapped. The known lines around them are ignored, each kind by name; any other line fails.
   class_uid = 3002
   activity_id = 1
   line = msg
@@ -502,14 +868,24 @@ if eid == 4688 || eid == 10 {
     line = replace(line, "sshd: ", "", count: 1)
   }
   ssh_failed = true
-  attempt = parse_regex(line, r'^Failed password for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
+  attempt = parse_regex(line, r'^Failed (?:password|publickey|keyboard-interactive\S*) for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
   if attempt == null {
     # No failed attempt: only an accepted one may take its place, or the line aborts.
     ssh_failed = false
     attempt = parse_regex(line, r'^Accepted (?:password|publickey|keyboard-interactive\S*) for (?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
   }
   if attempt == null {
-    abort "no_match"
+    line_l = downcase(line)
+    if starts_with(line_l, "server listening") {
+      abort "ignored: SSH server start"
+    }
+    if match(line_l, r'^debug\d?:') {
+      abort "ignored: SSH debug message"
+    }
+    if match(line_l, r'^(received disconnect|disconnect(ed|ing)? |connection (closed|reset|from)|postponed |starting session|close session|reverse mapping checking|did not receive identification)') {
+      abort "ignored: SSH connection without an authentication outcome"
+    }
+    abort "unknown OpenSSH line"
   }
   ssh_attempt = object!(attempt)
   # An SSH account name is case-sensitive and stays as written.
@@ -599,7 +975,7 @@ if eid == 4688 || eid == 10 {
     }
     # Authorize Session needs the privileges; a 4672 without them has nothing to say.
     if length(privileges) == 0 {
-      abort "no_match"
+      abort "no privileges"
     }
     .privileges = privileges
     .session = {"uid": to_string(ed.SubjectLogonId) ?? ""}
@@ -616,6 +992,11 @@ if eid == 4688 || eid == 10 {
       activity_id = 3
     } else if eid == 4769 {
       activity_id = 4
+    } else if eid == 4770 {
+      activity_id = 5
+    } else if eid == 4771 {
+      # Pre-authentication is where a wrong password fails before any ticket is issued. Success is not logged.
+      activity_id = 6
     }
     # Where the logon came from: address, port and workstation name. "-" and "::1"-style empties are left out.
     src_ip = to_string(ed.IpAddress) ?? ""
@@ -664,7 +1045,7 @@ if eid == 4688 || eid == 10 {
       }
     }
     package_l = downcase(package)
-    if eid == 4768 || eid == 4769 || contains(package_l, "kerberos") {
+    if includes([4768, 4769, 4770, 4771], eid) || contains(package_l, "kerberos") {
       .auth_protocol_id = 2
       .auth_protocol = "Kerberos"
     } else if eid == 4776 || contains(package_l, "ntlm") || contains(package_l, "msv1_0") {
@@ -689,7 +1070,7 @@ if eid == 4688 || eid == 10 {
     }
     # Outcome: 4625 is a failed logon; Kerberos and NTLM validation carry a status code, 0x0 for success.
     status_code = downcase(to_string(ed.Status) ?? "")
-    failed = eid == 4625 || (includes([4768, 4769, 4776], eid) && status_code != "" && status_code != "0x0" && status_code != "0")
+    failed = eid == 4625 || eid == 4771 || (includes([4768, 4769, 4776], eid) && status_code != "" && status_code != "0x0" && status_code != "0")
     if failed {
       .status_id = 2
       .status = "Failure"

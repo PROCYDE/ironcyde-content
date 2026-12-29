@@ -1,4 +1,4 @@
-name: Windows Security event log
-description: Windows event log entries (Security and PowerShell) in classic key/value or Fluent Bit StringInserts form.
+name: Windows event log
+description: Windows event log records (Security, PowerShell, OpenSSH and Service Control Manager events) with named values or Fluent Bit StringInserts.
 vendor: Microsoft
 product: Windows

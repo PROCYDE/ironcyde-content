@@ -1,0 +1,15 @@
+---
+raw_sample: '{"ProviderName": "Microsoft-Windows-Security-Auditing", "EventID": 4799, "Keywords": "0x8020000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["Administrators", "Builtin", "S-1-5-32-544", "S-1-5-21-1111111111-2222222222-3333333333-1105", "alice", "EXAMPLE", "0x5a3f1", "0x1f4", "C:\\Windows\\System32\\net1.exe"]}'
+expected:
+  class_uid: 3004
+  type_uid: 300402
+  time: 1794909769000
+  entity.type_id: 3
+  entity.group.name: administrators
+  entity.group.uid: S-1-5-32-544
+  actor.process.pid: 500
+  actor.user.name: alice
+  actor.user.domain: example
+  actor.session.uid: '0x5a3f1'
+  metadata.profiles:
+  - host

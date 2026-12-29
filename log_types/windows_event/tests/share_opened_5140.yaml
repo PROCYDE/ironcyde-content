@@ -1,0 +1,23 @@
+---
+raw_sample: '{"ProviderName": "Microsoft-Windows-Security-Auditing", "EventID": 5140, "Keywords": "0x8020000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["S-1-5-21-1111111111-2222222222-3333333333-1105", "alice", "EXAMPLE", "0x5a3f1", "File", "::ffff:192.0.2.20", "50111", "\\\\*\\data", "\\??\\C:\\Shares\\data", "0x1", "%%4416\r\n\t\t\t\t"]}'
+expected:
+  class_uid: 6006
+  type_uid: 600614
+  time: 1794909769000
+  status_id: 1
+  share: \\*\data
+  share_type_id: 1
+  file.name: data
+  file.path: C:\Shares\data
+  file.type_id: 2
+  src_endpoint.ip: 192.0.2.20
+  src_endpoint.port: 50111
+  dst_endpoint.hostname: dc01.example.test
+  access_mask: 1
+  access_list:
+  - ReadData
+  actor.user.name: alice
+  actor.user.domain: example
+  actor.session.uid: '0x5a3f1'
+  metadata.profiles:
+  - host

@@ -1,4 +1,0 @@
-name: Linux authentication
-description: Linux sshd, PAM, login, and sudo authentication outcomes and sudo command activity.
-vendor: Linux
-product: auth

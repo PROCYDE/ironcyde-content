@@ -10,7 +10,7 @@ if !is_object(raw) && (.ability != null || .command != null) {
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 ability = if is_object(raw.ability) { raw.ability } else { {} }
 technique_uid = to_string(ability.technique_id) ?? ""
@@ -18,7 +18,7 @@ if technique_uid == "" {
   technique_uid = to_string(raw.technique_id) ?? ""
 }
 if technique_uid == "" {
-  abort "no_match"
+  abort "no technique"
 }
 
 technique_name = to_string(ability.technique_name) ?? ""
@@ -35,9 +35,12 @@ if original_time == "" {
   original_time = to_string(raw.finish) ?? ""
 }
 time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
-parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
+# ISO 8601, or "2026-03-01 10:00:00" in UTC from older versions.
+parsed_ts = parse_timestamp(original_time, format: "%+") ?? parse_timestamp(original_time + " +0000", format: "%Y-%m-%d %H:%M:%S %z") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 # ATT&CK: "T1055.001" is a sub-technique of "T1055"; Caldera names it "<technique>: <sub-technique>".

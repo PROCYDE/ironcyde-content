@@ -1,0 +1,10 @@
+---
+# The time form of older Caldera versions.
+raw_sample: '{"host": "web1", "username": "alice", "command": "id", "pid": 4242, "agent_reported_time": "2019-03-01 10:00:00", "ability": {"name": "Example ability", "technique_id": "T1033", "technique_name": "System Owner/User Discovery", "tactic": "discovery"}}'
+expected:
+  class_uid: 1007
+  type_uid: 100701
+  time: 1551434400000
+  metadata.original_time: '2019-03-01 10:00:00'
+  metadata.profiles:
+  - security_control

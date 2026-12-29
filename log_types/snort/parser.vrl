@@ -11,7 +11,7 @@ if !is_object(raw) && (.sid != null || .msg != null || .rule != null) {
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 event_type = downcase(to_string(raw.event_type) ?? "")
 
@@ -84,8 +84,32 @@ if proto_num != null {
 original_time = to_string(raw.timestamp) ?? ""
 time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
+if parsed_ts == null {
+  # Snort's own form, "03/01-10:00:00.123456", or "26/03/01-10:00:00.123456" with the -y option. It names no zone and is
+  # taken as UTC.
+  native = parse_regex(original_time, r'^(?:(?P<year>\d{2})/)?(?P<rest>\d{2}/\d{2}-\d{2}:\d{2}:\d{2}(?:\.\d+)?)$') ?? {}
+  native_rest = string(native.rest) ?? ""
+  if is_string(native.year) {
+    parsed_ts = parse_timestamp("20" + string!(native.year) + "/" + native_rest + " +0000", format: "%Y/%m/%d-%H:%M:%S%.f %z") ?? null
+  } else if native_rest != "" {
+    # Without a year: that of the alert's seconds field (Unix time), else that of the ingestion, which a replay keeps. A
+    # time more than a day ahead of it is from the year before.
+    reference = ingested
+    seconds = to_int(raw.seconds) ?? 0
+    if seconds > 0 {
+      reference = from_unix_timestamp(seconds) ?? ingested
+    }
+    year = to_int(format_timestamp!(reference, format: "%Y")) ?? 0
+    parsed_ts = parse_timestamp(to_string(year) + "/" + native_rest + " +0000", format: "%Y/%m/%d-%H:%M:%S%.f %z") ?? null
+    if !is_timestamp(parsed_ts) || to_unix_timestamp(timestamp!(parsed_ts)) > to_unix_timestamp(reference) + 86400 {
+      parsed_ts = parse_timestamp(to_string(year - 1) + "/" + native_rest + " +0000", format: "%Y/%m/%d-%H:%M:%S%.f %z") ?? null
+    }
+  }
+}
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 metadata = {
@@ -97,7 +121,7 @@ metadata = {
 
 if event_type == "flow" {
   if src_ip == "" && dst_ip == "" {
-    abort "no_match"
+    abort "no valid source or destination address"
   }
   metadata.log_name = "flow"
   . = {
@@ -127,7 +151,7 @@ if event_type == "flow" {
     sid = string(rule.sid) ?? ""
   }
   if sid == "" && msg == "" {
-    abort "no_match"
+    abort "no rule ID or message"
   }
   gid = to_string(raw.gid) ?? ""
   if gid == "" {

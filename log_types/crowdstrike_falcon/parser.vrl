@@ -10,7 +10,7 @@ if !is_object(raw) && (.DetectName != null || .detect_name != null || .Detection
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 
 # to_string(null) is "", not an error, so alternatives are tried one by one.
@@ -29,7 +29,7 @@ if det_id == "" {
   det_id = to_string(raw.id) ?? ""
 }
 if title == "" && det_id == "" {
-  abort "no_match"
+  abort "no detection name or ID"
 }
 
 # Severity: the name when present; else the number, 1-5 in detection summaries and 0-100 in newer alerts.
@@ -103,6 +103,8 @@ if epoch > 1000000000000.0 {
   parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
   if parsed_ts != null {
     time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+  } else if original_time != "" {
+    abort "unreadable timestamp"
   }
 }
 

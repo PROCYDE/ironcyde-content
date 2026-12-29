@@ -10,12 +10,15 @@ if !is_object(raw) && (.schema != null || .tool != null) {
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 tool = downcase(to_string(raw.tool) ?? "")
 title = to_string(raw.title) ?? ""
-if (to_string(raw.schema) ?? "") != "ironcyde.scanner_finding.v1" || tool == "" || title == "" {
-  abort "no_match"
+if (to_string(raw.schema) ?? "") != "ironcyde.scanner_finding.v1" {
+  abort "not an ironcyde.scanner_finding.v1 record"
+}
+if tool == "" || title == "" {
+  abort "no tool or title"
 }
 
 severity_id = to_int(get({"info": 1, "informational": 1, "low": 2, "medium": 3, "high": 4, "critical": 5}, [downcase(to_string(raw.severity) ?? "")]) ?? 0) ?? 0
@@ -62,6 +65,8 @@ time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 finding_id = to_string(raw.finding_id) ?? ""

@@ -1,0 +1,16 @@
+---
+raw_sample: '{"ProviderName": "Microsoft-Windows-Security-Auditing", "EventID": 4698, "Keywords": "0x8020000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["S-1-5-21-1111111111-2222222222-3333333333-1105", "alice", "EXAMPLE", "0x5a3f1", "\\Example\\Backup", "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n<Task version=\"1.2\"><Actions Context=\"Author\"><Exec><Command>\"C:\\Tools\\backup.exe\"</Command><Arguments>/daily</Arguments></Exec></Actions></Task>"]}'
+expected:
+  class_uid: 1006
+  type_uid: 100601
+  time: 1794909769000
+  status_id: 1
+  job.name: \Example\Backup
+  job.type_id: 1
+  job.file.name: backup.exe
+  job.file.path: C:\Tools\backup.exe
+  device.hostname: dc01.example.test
+  actor.user.name: alice
+  actor.user.domain: example
+  actor.session.uid: '0x5a3f1'
+  metadata.profiles: []

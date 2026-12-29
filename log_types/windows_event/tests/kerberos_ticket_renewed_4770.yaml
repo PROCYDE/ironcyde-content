@@ -1,0 +1,14 @@
+---
+raw_sample: '{"ProviderName": "Microsoft-Windows-Security-Auditing", "EventID": 4770, "Keywords": "0x8020000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["alice@EXAMPLE.TEST", "EXAMPLE.TEST", "krbtgt", "S-1-5-21-1111111111-2222222222-3333333333-502", "0x2", "0x12", "::ffff:192.0.2.20", "50112"]}'
+expected:
+  class_uid: 3002
+  type_uid: 300205
+  time: 1794909769000
+  status_id: 1
+  user.name: alice@example.test
+  service.name: krbtgt
+  auth_protocol_id: 2
+  src_endpoint.ip: 192.0.2.20
+  src_endpoint.port: 50112
+  metadata.profiles:
+  - host

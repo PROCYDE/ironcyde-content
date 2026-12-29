@@ -12,11 +12,11 @@ if !is_object(raw) && (.eventName != null || .eventSource != null) {
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 event_name = to_string(raw.eventName) ?? ""
 if event_name == "" {
-  abort "no_match"
+  abort "no event name"
 }
 
 ui = if is_object(raw.userIdentity) { raw.userIdentity } else { {} }
@@ -130,6 +130,8 @@ time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 # sourceIPAddress is an address, or the DNS name of the AWS service that made the call ("ec2.amazonaws.com",

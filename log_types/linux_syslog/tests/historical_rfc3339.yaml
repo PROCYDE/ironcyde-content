@@ -1,0 +1,10 @@
+---
+# A line from years ago keeps its own date.
+raw_sample: '2019-03-01T10:00:00+01:00 web1 sshd[4242]: Failed password for root from 192.0.2.10 port 51000 ssh2'
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  status_id: 2
+  time: 1551430800000
+  metadata.original_time: '2019-03-01T10:00:00+01:00'
+  metadata.profiles: []

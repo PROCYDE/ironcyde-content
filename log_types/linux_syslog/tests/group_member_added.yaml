@@ -1,0 +1,12 @@
+---
+raw_sample: '2026-10-06T10:00:01.123456+02:00 web1 usermod[903]: add ''bob'' to group ''sudo'''
+expected:
+  class_uid: 3006
+  type_uid: 300603
+  group.name: sudo
+  users:
+  - name: bob
+  actor: null
+  device.hostname: web1
+  metadata.profiles:
+  - host

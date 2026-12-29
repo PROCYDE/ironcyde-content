@@ -17,7 +17,7 @@ This repository contains Log Type definitions, VRL normalization parsers, and re
 | `exim` | Exim mainlog SMTP activity, including VRFY reconnaissance. |
 | `falco` | Falco runtime-security alerts (file, process, network, detection). |
 | `kubernetes_audit` | Kubernetes API audit events. |
-| `linux_auth` | Linux sshd, PAM, login, and sudo authentication outcomes, plus sudo command activity. |
+| `linux_syslog` | Linux system logs (auth.log, secure, syslog, journald): logons and sessions, sudo commands, account and group changes. |
 | `okta_system_log` | Okta System Log authentication, admin, and lifecycle events. |
 | `palo_alto` | Palo Alto PAN-OS traffic and threat logs. |
 | `scanner_finding` | IRONCYDE scanner/recon findings (nuclei, nmap, trivy, gitleaks, ...). |
@@ -25,12 +25,14 @@ This repository contains Log Type definitions, VRL normalization parsers, and re
 | `suricata` | Suricata EVE alert, DNS, HTTP, and flow events. |
 | `trex_emu` | TRex emu traffic records (DNS, HTTP, DHCP, ICMP, ARP, netflow). |
 | `zeek` | Zeek conn.log network activity. |
-| `windows_event` | Windows Security event log entries (classic key/value or Fluent Bit StringInserts form). |
+| `windows_event` | Windows event log: Security, PowerShell, OpenSSH and Service Control Manager events (named values or Fluent Bit StringInserts). |
 | `windows_sysmon` | Windows Sysmon operational events (process, network, file, DNS, registry, module). |
 
-Most parsers produce OCSF events from raw or JSON-wrapped messages. Nonmatching messages are
-intentionally rejected; see each parser and its regression cases for supported inputs and
-expected outputs.
+Most parsers produce OCSF events from raw or JSON-wrapped messages. A parser rejects what it does not map and says
+why: a reason that starts with `ignored:` marks known events without security value, any other reason a gap or a broken
+event. The comment at the top of each parser names its inputs, its classes and what it ignores.
+
+The content uses repository format 2 and needs IRONCYDE 6.0.0 or later.
 
 ## Review a parser
 
@@ -39,7 +41,7 @@ The repository root is the content root:
 ```text
 content.yaml
 log_types/
-  linux_auth/
+  linux_syslog/
     log_type.yaml
     parser.vrl
     tests/
@@ -48,13 +50,14 @@ log_types/
 ```
 
 - [Manifest](content.yaml): repository format.
-- [Metadata](log_types/linux_auth/log_type.yaml): name, description, vendor, and product.
-- [Parser](log_types/linux_auth/parser.vrl): VRL source.
-- [Regression cases](log_types/linux_auth/tests/): exact sample input and expected field assertions.
+- [Metadata](log_types/linux_syslog/log_type.yaml): name, description, vendor, and product.
+- [Parser](log_types/linux_syslog/parser.vrl): VRL source.
+- [Regression cases](log_types/linux_syslog/tests/): exact sample input and expected field assertions.
 
 ## Contribute
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md). Preserve existing keys, include representative sanitized
+Follow [CONTRIBUTING.md](CONTRIBUTING.md); [PARSER_GUIDE.md](PARSER_GUIDE.md) shows how to write a good parser step by
+step. Preserve existing keys, include representative sanitized
 regression cases, and validate changes with IRONCYDE's content check; pull requests run it automatically.
 
 Report issues and propose changes through this repository's GitHub issues and pull requests.

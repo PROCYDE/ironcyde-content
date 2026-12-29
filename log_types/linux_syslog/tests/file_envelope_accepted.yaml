@@ -1,0 +1,15 @@
+---
+# A file shipper wraps the whole line; appname is the file. The line's host and time win over the log server's.
+raw_sample: '{"appname": "/var/log/auth.log", "hostname": "logserver", "message": "2026-10-06T10:00:01.123456+02:00 web1 sshd[4242]: Accepted password for alice from 192.0.2.10 port 50222 ssh2", "source_type": "file", "time_created": "2026-10-06T08:00:09.5Z"}'
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  status_id: 1
+  user.name: alice
+  src_endpoint.ip: 192.0.2.10
+  src_endpoint.port: 50222
+  dst_endpoint.hostname: web1
+  service.name: sshd
+  time: 1791273601123
+  metadata.original_time: '2026-10-06T10:00:01.123456+02:00'
+  metadata.profiles: []

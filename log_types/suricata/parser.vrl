@@ -4,7 +4,7 @@
 #   dns   -> DNS Activity (4003): Query or Response by dns.type
 #   http  -> HTTP Activity (4002): the activity is the request method
 #   flow and every other event type that has addresses -> Network Activity (4001), Traffic
-# A record without an event type, or a network record without a valid address (stats, for example), is rejected.
+# Ignored: stats records. A record without an event type, or a network record without a valid address, fails.
 
 ingested = timestamp(%ironcyde.ingested_at) ?? now()
 raw = parse_json(string(.message) ?? "") ?? null
@@ -12,11 +12,14 @@ if !is_object(raw) && .event_type != null {
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 event_type = downcase(to_string(raw.event_type) ?? "")
 if event_type == "" {
-  abort "no_match"
+  abort "no event type"
+}
+if event_type == "stats" {
+  abort "ignored: statistics"
 }
 
 src_ip = to_string(raw.src_ip) ?? ""
@@ -61,6 +64,8 @@ time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 class_uid = 4001
@@ -150,7 +155,7 @@ if event_type == "alert" {
   .unmapped.gid = alert.gid
 } else {
   if src_ip == "" && dst_ip == "" {
-    abort "no_match"
+    abort "no valid source or destination address"
   }
   .src_endpoint = src
   .dst_endpoint = dst
@@ -277,7 +282,7 @@ if event_type == "alert" {
     }
     # HTTP Activity needs a request or a response.
     if !exists(.http_request) && !exists(.http_response) {
-      abort "no_match"
+      abort "HTTP record without a request or response"
     }
     .message = strip_whitespace("Suricata http " + method + " " + host + target)
   } else if event_type == "flow" && is_object(raw.flow) {

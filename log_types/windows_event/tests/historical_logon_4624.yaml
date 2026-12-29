@@ -1,0 +1,10 @@
+---
+# A logon from years ago keeps its own date.
+raw_sample: '{"EventID": 4624, "channel": "Security", "computer": "PC01", "timestamp": "2017-05-12T08:00:00.1234567Z", "event_data": {"TargetUserName": "alice", "TargetDomainName": "EXAMPLE", "LogonType": "3", "IpAddress": "192.0.2.20"}}'
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  time: 1494576000123
+  metadata.original_time: '2017-05-12T08:00:00.1234567Z'
+  metadata.profiles:
+  - host
