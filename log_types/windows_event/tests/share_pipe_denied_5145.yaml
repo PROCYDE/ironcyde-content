@@ -1,0 +1,20 @@
+---
+# A denied access (Audit Failure) without a client address and with an unknown right, which keeps its message ID.
+raw_sample: '{"ProviderName": "Microsoft-Windows-Security-Auditing", "EventID": 5145, "Keywords": "0x8010000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["S-1-5-21-1111111111-2222222222-3333333333-1105", "alice", "EXAMPLE", "0x5a3f1", "File", "-", "-", "\\\\*\\IPC$", "", "svcctl", "0x3", "%%4416 %%9999", "-"]}'
+expected:
+  class_uid: 6006
+  type_uid: 600617
+  time: 1794909769000
+  status_id: 2
+  status: Failure
+  share_type_id: 2
+  file.name: svcctl
+  file.path: svcctl
+  file.type_id: 6
+  src_endpoint.ip: null
+  src_endpoint.name: unknown
+  access_list:
+  - ReadData
+  - '%%9999'
+  metadata.profiles:
+  - host

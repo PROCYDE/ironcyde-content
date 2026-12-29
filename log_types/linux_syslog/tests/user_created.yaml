@@ -1,0 +1,11 @@
+---
+raw_sample: '2026-10-06T10:00:01.123456+02:00 web1 useradd[901]: new user: name=bob, UID=1002, GID=1002, home=/home/bob, shell=/bin/bash, from=/dev/pts/0'
+expected:
+  class_uid: 3007
+  type_uid: 300701
+  status_id: 1
+  user.name: bob
+  user.uid: '1002'
+  device.hostname: web1
+  metadata.profiles:
+  - host

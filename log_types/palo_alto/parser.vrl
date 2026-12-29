@@ -12,7 +12,7 @@ if !is_object(raw) && (.src != null || .src_ip != null || .SourceAddress != null
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 
 # to_string(null) is "" and to_int(null) is 0, not errors, so alternatives are tried one by one.
@@ -37,7 +37,7 @@ if !(is_ipv4(dst_ip) || is_ipv6(dst_ip)) {
   dst_ip = ""
 }
 if src_ip == "" && dst_ip == "" {
-  abort "no_match"
+  abort "no valid source or destination address"
 }
 sport = to_int(raw.sport) ?? 0
 if sport == 0 {
@@ -106,9 +106,12 @@ if original_time == "" {
   original_time = to_string(raw.timestamp) ?? ""
 }
 time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
-parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
+# PAN-OS writes "2026/03/01 10:00:00" in the firewall's own time zone without naming it; it is taken as UTC.
+parsed_ts = parse_timestamp(original_time, format: "%+") ?? parse_timestamp(original_time + " +0000", format: "%Y/%m/%d %H:%M:%S %z") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 # The firewall's verdict.

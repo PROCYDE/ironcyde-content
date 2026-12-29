@@ -16,11 +16,11 @@ if !is_object(raw) && .rule != null {
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 rule = to_string(raw.rule) ?? ""
 if rule == "" {
-  abort "no_match"
+  abort "no rule name"
 }
 rule_l = downcase(rule)
 of = if is_object(raw.output_fields) { raw.output_fields } else { {} }
@@ -33,6 +33,8 @@ time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 fd_name = to_string(of."fd.name") ?? ""

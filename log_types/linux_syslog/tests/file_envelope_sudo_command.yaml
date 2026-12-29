@@ -1,0 +1,11 @@
+---
+# A sudo command line inside a file shipper's JSON.
+raw_sample: '{"appname": "/var/log/auth.log", "hostname": "web1", "message": "2026-10-06T10:00:01.123456+02:00 web1 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id"}'
+expected:
+  class_uid: 1007
+  type_uid: 100701
+  actor.user.name: alice
+  process.cmd_line: /usr/bin/id
+  device.hostname: web1
+  time: 1791273601123
+  metadata.profiles: []

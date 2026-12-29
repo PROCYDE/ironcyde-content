@@ -1,0 +1,11 @@
+---
+# A line without a year takes it from the envelope's time, not from today: December read in January, years ago.
+raw_sample: '{"message": "Dec 31 23:59:58 web1 sshd[4242]: Failed password for root from 192.0.2.10 port 51000 ssh2", "timestamp": "2020-01-01T00:00:03Z"}'
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  status_id: 2
+  user.name: root
+  time: 1577836798000
+  metadata.original_time: Dec 31 23:59:58
+  metadata.profiles: []

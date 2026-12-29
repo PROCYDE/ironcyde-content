@@ -1,0 +1,10 @@
+---
+raw_sample: '{"ProviderName": "Microsoft-Windows-Eventlog", "EventID": 104, "Keywords": "0x8000000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["alice", "EXAMPLE", "Application", ""]}'
+expected:
+  class_uid: 1008
+  type_uid: 100801
+  time: 1794909769000
+  log_name: Application
+  severity_id: 3
+  actor.user.name: alice
+  metadata.profiles: []

@@ -1,0 +1,9 @@
+---
+raw_sample: '2026-10-06T10:00:01.123456+02:00 web1 groupdel[906]: group ''ops'' removed'
+expected:
+  class_uid: 3006
+  type_uid: 300605
+  group.name: ops
+  device.hostname: web1
+  metadata.profiles:
+  - host

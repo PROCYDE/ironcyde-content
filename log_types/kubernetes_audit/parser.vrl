@@ -18,8 +18,14 @@ original_time = string(e.requestReceivedTimestamp) ?? ""
 if original_time == "" {
   original_time = string(e.stageTimestamp) ?? ""
 }
-ts = parse_timestamp(original_time, "%+") ?? ingested
-time_ms = to_unix_timestamp(ts, unit: "milliseconds")
+ts = ingested
+if original_time != "" {
+  ts = parse_timestamp(original_time, "%+") ?? null
+  if ts == null {
+    abort "unreadable timestamp"
+  }
+}
+time_ms = to_unix_timestamp!(ts, unit: "milliseconds")
 
 activity_id = if verb == "create" {
   1

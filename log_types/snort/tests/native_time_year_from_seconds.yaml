@@ -1,0 +1,10 @@
+---
+# Snort's default time has no year; the alert's seconds field (Unix time) gives it.
+raw_sample: '{"timestamp": "12/31-23:59:58.123456", "seconds": 1546300798, "src_ap": "192.0.2.10:51000", "dst_ap": "198.51.100.20:80", "proto": "TCP", "msg": "Example rule", "rule": "1:1000001:1"}'
+expected:
+  class_uid: 2004
+  type_uid: 200401
+  finding_info.title: Example rule
+  metadata.profiles: []
+  time: 1546300798123
+  metadata.original_time: 12/31-23:59:58.123456

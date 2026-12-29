@@ -1,0 +1,12 @@
+---
+raw_sample: '{"ProviderName": "Microsoft-Windows-Eventlog", "EventID": 1102, "Keywords": "0x4020000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["S-1-5-21-1111111111-2222222222-3333333333-1105", "alice", "EXAMPLE", "0x5a3f1"]}'
+expected:
+  class_uid: 1008
+  type_uid: 100801
+  time: 1794909769000
+  status_id: 1
+  severity_id: 3
+  log_name: Security
+  actor.user.name: alice
+  device.hostname: dc01.example.test
+  metadata.profiles: []

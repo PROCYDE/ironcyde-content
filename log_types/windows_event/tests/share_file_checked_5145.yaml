@@ -1,0 +1,22 @@
+---
+raw_sample: '{"ProviderName": "Microsoft-Windows-Security-Auditing", "EventID": 5145, "Keywords": "0x8020000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["S-1-5-21-1111111111-2222222222-3333333333-1105", "alice", "EXAMPLE", "0x5a3f1", "File", "192.0.2.20", "50111", "\\\\*\\SYSVOL", "\\??\\C:\\Windows\\SYSVOL\\sysvol", "example.test\\Policies\\gpt.ini", "0x120089", "%%1538\r\n\t\t\t\t%%1541\r\n\t\t\t\t%%4416\r\n\t\t\t\t%%4419\r\n\t\t\t\t%%4423\r\n\t\t\t\t", "-"]}'
+expected:
+  class_uid: 6006
+  type_uid: 600617
+  time: 1794909769000
+  status_id: 1
+  file.name: gpt.ini
+  file.path: C:\Windows\SYSVOL\sysvol\example.test\Policies\gpt.ini
+  file.type_id: 0
+  access_mask: 1179785
+  access_list:
+  - READ_CONTROL
+  - SYNCHRONIZE
+  - ReadData
+  - ReadEA
+  - ReadAttributes
+  actor.user.name: alice
+  actor.user.domain: example
+  actor.session.uid: '0x5a3f1'
+  metadata.profiles:
+  - host

@@ -1,5 +1,8 @@
 # Contributing content
 
+This file holds the rules. [PARSER_GUIDE.md](PARSER_GUIDE.md) explains how to design, write and test a parser that meets
+them.
+
 ## Prepare a change
 
 1. Keep existing Log Type keys stable; they are referenced by installed configurations and events.
@@ -46,6 +49,20 @@ rest.
 - Rejections cannot be asserted: a case whose sample the parser aborts fails. Say in the parser's header
   what it rejects and why.
 
+**Every rejection has a reason.**
+
+- `abort "ignored: <what it is>"` is for events the parser recognizes and that have no security value.
+- Any other reason (`abort "no event name"`) means that the parser does not know the event or cannot read it. It is a
+  gap to close, so never use it for known noise, and never hide an unknown event behind `ignored:`.
+- Do not use a bare `no_match`, and keep values that differ in every event out of the reason. See
+  [Decide what happens to each event](PARSER_GUIDE.md#decide-what-happens-to-each-event).
+
+**The time is the event's own.**
+
+- A parser never judges a time by the clock or the ingestion time, since events may be replayed or historical.
+- A time that is present but unreadable is rejected. Only an event without any time gets `%ironcyde.ingested_at`.
+- See [Get the time right](PARSER_GUIDE.md#get-the-time-right).
+
 **The output is valid OCSF and complete.**
 
 - No validation errors, and no warnings other than missing recommended attributes: no deprecated class
@@ -73,7 +90,8 @@ rest.
 
 **Parsers are robust and cheap.**
 
-- A missing or mistyped field never aborts the parser and never reads as a real value. In VRL,
+- A missing or mistyped field never aborts the parser, unless the event is useless without it (its time, or what
+  its class requires), and never reads as a real value. In VRL,
   `to_int(null)` is `0`, `to_string(null)` is `""` and `get()` of a missing key is `null`, none of them
   an error, so `a ?? b` does not fall through to `b`: test for `null` or `""` and try the alternatives
   one by one.
@@ -250,7 +268,9 @@ Until then, parsers stay on the version the pinned release validates.
 
 ## Publish a reviewed update
 
-- Keep `format_version: 1` until a coordinated reader/format upgrade exists.
+- Keep `format_version: 2`. IRONCYDE 6.0.0 and later read it; an older release refuses the whole repository. Format 2
+  adds an optional `dashboards/` directory. A root directory other than `log_types/`, `dashboards/` and those that start
+  with a dot makes the repository invalid, so documentation lives in files at the root.
 - Keep content within the documented repository format.
 - Document parser retirement explicitly; do not use an empty parser as a retirement signal.
 - Require review and passing validation before updating the branch used by deployments.

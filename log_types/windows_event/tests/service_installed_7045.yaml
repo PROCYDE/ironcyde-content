@@ -1,0 +1,14 @@
+---
+# "user mode service" does not say whether the service shares its process: Other.
+raw_sample: '{"ProviderName": "Service Control Manager", "EventID": 7045, "Keywords": "0x8080000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["Example Agent", "\"C:\\Program Files\\Example\\agent.exe\" --service", "user mode service", "auto start", "LocalSystem"]}'
+expected:
+  class_uid: 201004
+  type_uid: 20100401
+  time: 1794909769000
+  win_service.name: Example Agent
+  win_service.cmd_line: '"C:\Program Files\Example\agent.exe" --service'
+  win_service.service_file.path: C:\Program Files\Example\agent.exe
+  win_service.service_type_id: 99
+  win_service.service_start_type_id: 3
+  win_service.service_start_name: LocalSystem
+  metadata.profiles: []

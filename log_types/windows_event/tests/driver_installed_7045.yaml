@@ -1,0 +1,9 @@
+---
+raw_sample: '{"ProviderName": "Service Control Manager", "EventID": 7045, "Keywords": "0x8080000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["Example Driver", "\\SystemRoot\\System32\\drivers\\example.sys", "kernel mode driver", "demand start", ""]}'
+expected:
+  class_uid: 201004
+  type_uid: 20100401
+  time: 1794909769000
+  win_service.service_type_id: 1
+  win_service.service_start_type_id: 4
+  metadata.profiles: []

@@ -14,11 +14,11 @@ if !is_object(raw) && .eventType != null {
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 event_type = to_string(raw.eventType) ?? ""
 if event_type == "" {
-  abort "no_match"
+  abort "no event type"
 }
 event_type_l = downcase(event_type)
 actor_obj = if is_object(raw.actor) { raw.actor } else { {} }
@@ -98,6 +98,8 @@ time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 # The actor: the login (alternateId) is the name, the display name the full name.

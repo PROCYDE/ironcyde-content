@@ -1,0 +1,12 @@
+---
+raw_sample: '{"ProviderName": "Service Control Manager", "EventID": 7036, "Keywords": "0x8080000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["Example Agent", "stopped", "4500780061006D0070006C0065004100670065006E0074002F003100"]}'
+expected:
+  class_uid: 201004
+  type_uid: 20100404
+  time: 1794909769000
+  status_id: 1
+  win_service.name: Example Agent
+  win_service.uid: ExampleAgent
+  actor.process.name: services.exe
+  device.hostname: dc01.example.test
+  metadata.profiles: []

@@ -1,0 +1,10 @@
+---
+# journald's __REALTIME_TIMESTAMP is Unix time in microseconds.
+raw_sample: '{"message": "Accepted publickey for deploy from 2001:db8::9 port 50222 ssh2: ED25519 SHA256:x", "SYSLOG_IDENTIFIER": "sshd", "SYSLOG_PID": "4242", "hostname": "web1", "__REALTIME_TIMESTAMP": "1583056800500000"}'
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  user.name: deploy
+  time: 1583056800500
+  metadata.original_time: '1583056800500000'
+  metadata.profiles: []

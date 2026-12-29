@@ -1,0 +1,10 @@
+---
+# PAN-OS's own time form.
+raw_sample: '{"receive_time": "2019/03/01 10:00:00", "src": "192.0.2.10", "dst": "198.51.100.20", "action": "allow"}'
+expected:
+  class_uid: 4001
+  type_uid: 400106
+  time: 1551434400000
+  metadata.original_time: 2019/03/01 10:00:00
+  metadata.profiles:
+  - security_control

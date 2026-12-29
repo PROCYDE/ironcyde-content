@@ -10,7 +10,7 @@ if !is_object(raw) && (.AlertId != null || .alertId != null || .Title != null ||
   raw = .
 }
 if !is_object(raw) {
-  abort "no_match"
+  abort "not a JSON object"
 }
 
 # to_string(null) is "", not an error, so alternatives are tried one by one.
@@ -23,7 +23,7 @@ if alert_id == "" {
   alert_id = to_string(raw.alertId) ?? ""
 }
 if title == "" && alert_id == "" {
-  abort "no_match"
+  abort "no alert title or ID"
 }
 severity_name = downcase(to_string(raw.Severity) ?? "")
 if severity_name == "" {
@@ -80,6 +80,8 @@ time_ms = to_unix_timestamp(ingested, unit: "milliseconds")
 parsed_ts = parse_timestamp(original_time, format: "%+") ?? null
 if parsed_ts != null {
   time_ms = to_unix_timestamp!(parsed_ts, unit: "milliseconds")
+} else if original_time != "" {
+  abort "unreadable timestamp"
 }
 
 # The alerted process. OCSF needs a process identifier: Defender's process ID, else this event's own ID.

@@ -1,0 +1,11 @@
+---
+raw_sample: '2026-10-06T10:00:01.123456+02:00 web1 useradd[901]: failed adding user ''bob'', exit code: 9'
+expected:
+  class_uid: 3007
+  type_uid: 300701
+  status_id: 2
+  user.name: bob
+  status_detail: 'exit code: 9'
+  device.hostname: web1
+  metadata.profiles:
+  - host

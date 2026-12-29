@@ -1,0 +1,4 @@
+name: Linux system log
+description: Linux system log lines from files (auth.log, secure, syslog) and journald. Maps logons, sudo commands and account changes.
+vendor: Linux
+product: syslog
