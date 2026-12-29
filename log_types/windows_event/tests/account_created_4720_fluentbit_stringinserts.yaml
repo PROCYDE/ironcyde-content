@@ -1,6 +1,5 @@
 ---
-# The same account creation through Fluent Bit winevtlog, whose positional StringInserts put the new
-# account's fields before the subject's.
+description: 'The same account creation through Fluent Bit winevtlog, whose positional StringInserts put the new account''s fields before the subject''s.'
 raw_sample: '{"date":1794909769.0,"ProviderName":"Microsoft-Windows-Security-Auditing","EventID":4720,"Version":0,"Level":0,"Task":13824,"Opcode":0,"Keywords":"0x8020000000000000","TimeCreated":"2026-11-17 05:02:49 -0500","EventRecordID":86101,"ProcessID":652,"ThreadID":844,"Channel":"Security","Computer":"DC1.example.test","UserID":"","Message":"A user account was created.","StringInserts":["deploy","corp","S-1-5-21-1111111111-2222222222-3333333333-1107","S-1-5-21-1111111111-2222222222-3333333333-500","alice","CORP","0x1f3ac21","-","deploy","%%1793","-","%%1793","%%1793","%%1793","%%1793","%%1793","%%1794","%%1794","513","-","0x0","0x15","%%2080\r\n\t\t%%2082","%%1792","-","%%1793"],"range_id":"TEST"}'
 expected:
   class_uid: 3007

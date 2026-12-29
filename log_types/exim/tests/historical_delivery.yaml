@@ -1,5 +1,5 @@
 ---
-# A delivery from years ago keeps its own date and zone.
+description: 'A delivery from years ago keeps its own date and zone.'
 raw_sample: 2019-03-01 10:00:00 +0100 1hAbCd-0001Ab-Cd => bob@example.com R=dnslookup T=remote_smtp H=mail.example.com [198.51.100.25]
 expected:
   class_uid: 4009

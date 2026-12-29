@@ -1,5 +1,5 @@
 ---
-# userdel removes the user's own group.
+description: 'userdel removes the user''s own group.'
 raw_sample: '2026-10-06T10:00:01.123456+02:00 web1 userdel[902]: removed group ''bob'' owned by ''bob'''
 expected:
   class_uid: 3006

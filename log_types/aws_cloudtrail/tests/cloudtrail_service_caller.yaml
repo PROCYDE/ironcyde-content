@@ -1,5 +1,5 @@
 ---
-# A call made by an AWS service: the source is a service name, not an address; Delete.
+description: 'A call made by an AWS service: the source is a service name, not an address; Delete.'
 raw_sample: '{"userIdentity":{"type":"AWSService","invokedBy":"autoscaling.amazonaws.com"},"eventTime":"2026-10-15T09:51:00Z","eventSource":"ec2.amazonaws.com","eventName":"DeleteVolume","awsRegion":"us-east-1","sourceIPAddress":"autoscaling.amazonaws.com","eventID":"00000000-0000-4000-8000-000000000005","recipientAccountId":"123456789012"}'
 expected:
   class_uid: 6003

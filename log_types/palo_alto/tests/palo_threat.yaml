@@ -1,5 +1,5 @@
 ---
-# A threat log: a finding with the session as evidence; the connection was reset.
+description: 'A threat log: a finding with the session as evidence; the connection was reset.'
 raw_sample: '{"type":"THREAT","receive_time":"2026-10-15T09:48:49Z","serial":"000000000000000","src":"203.0.113.34","dst":"192.0.2.12","sport":4444,"dport":49152,"proto":"tcp","action":"reset-both","app":"web-browsing","rule":"inbound-inspect","threat_name":"Example.Trojan.Gen Command and Control Traffic","threatid":"99999","severity":"critical","session_id":1234568}'
 expected:
   class_uid: 2004

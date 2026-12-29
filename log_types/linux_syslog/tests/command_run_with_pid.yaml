@@ -1,5 +1,5 @@
 ---
-# A sudo line with the PID of sudo: sudo is the parent of the command and the acting process.
+description: 'A sudo line with the PID of sudo: sudo is the parent of the command and the acting process.'
 raw_sample: 'Sep 29 10:00:01 web-01 sudo[4343]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id'
 expected:
   class_uid: 1007

@@ -1,5 +1,5 @@
 ---
-# Snort 3 field names, a dropped packet and a time without a year (the ingest time is used).
+description: 'Snort 3 field names, a dropped packet and a time without a year (the ingest time is used).'
 raw_sample: '{"timestamp":"10/14-14:39:43.000000","sid":2100002,"msg":"Example exploit attempt","class":"attempted-admin","priority":1,"proto":"UDP","src_addr":"2001:db8::44","src_port":5353,"dst_addr":"2001:db8::35","dest_port":161,"action":"drop"}'
 expected:
   class_uid: 2004

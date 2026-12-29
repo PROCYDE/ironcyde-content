@@ -1,5 +1,5 @@
 ---
-# A threat without a severity, verdict or rule: Unknown severity and no profile.
+description: 'A threat without a severity, verdict or rule: Unknown severity and no profile.'
 raw_sample: '{"src":"203.0.113.34","Threat_Name":"Example.Spyware"}'
 expected:
   class_uid: 2004

@@ -1,5 +1,5 @@
 ---
-# A sign-out by a system principal with MFA in the event type: Logoff; no client address, so no source endpoint.
+description: 'A sign-out by a system principal with MFA in the event type: Logoff; no client address, so no source endpoint.'
 raw_sample: '{"actor":{"id":"00uEXAMPLESYSTEM0000","type":"SystemPrincipal","alternateId":"system@example.com","displayName":"Okta System"},"eventType":"user.session.end.mfa_timeout","outcome":{"result":"SUCCESS"},"published":"2026-10-15T09:46:00.000Z","severity":"DEBUG"}'
 expected:
   class_uid: 3002

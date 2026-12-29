@@ -1,5 +1,5 @@
 ---
-# A rejected recipient as a plain log line with a zone and a PID: sender, recipient and the reason; no mail host, so no device and no profile.
+description: 'A rejected recipient as a plain log line with a zone and a PID: sender, recipient and the reason; no mail host, so no device and no profile.'
 raw_sample: '2026-10-15 09:55:47 +0200 [4242] H=mx.example.net (mx) [2001:db8::25] F=<bob@example.net> rejected RCPT <alice@example.com>: relay not permitted'
 expected:
   class_uid: 4009

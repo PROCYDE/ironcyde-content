@@ -1,5 +1,5 @@
 ---
-# A rejected packet.
+description: 'A rejected packet.'
 raw_sample: '{"sid":2100003,"msg":"Example policy block","priority":3,"proto":"TCP","src_ip":"203.0.113.44","dst_ip":"198.51.100.35","action":"reject"}'
 expected:
   class_uid: 2004

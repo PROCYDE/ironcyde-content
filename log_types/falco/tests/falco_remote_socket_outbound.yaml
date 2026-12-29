@@ -1,5 +1,5 @@
 ---
-# A connect rule reports the remote socket without the client/server fields.
+description: 'A connect rule reports the remote socket without the client/server fields.'
 raw_sample: '{"rule":"Unexpected outbound connection","output":"Example outbound connection","hostname":"node1","output_fields":{"evt.type":"connect","fd.rip":"203.0.113.80","fd.rport":443,"fd.l4proto":"tcp","proc.pid":4242}}'
 expected:
   class_uid: 4001

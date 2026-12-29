@@ -1,5 +1,5 @@
 ---
-# A dropped session with src_ip/dst_ip keys; an invalid destination leaves only the source endpoint.
+description: 'A dropped session with src_ip/dst_ip keys; an invalid destination leaves only the source endpoint.'
 raw_sample: '{"src_ip":"192.0.2.12","dst_ip":"n/a","src_port":40001,"dst_port":53,"proto":"udp","action":"drop","packets":3}'
 expected:
   class_uid: 4001

@@ -1,5 +1,5 @@
 ---
-# Synthetic payload based on AWS's IAM and STS CloudTrail examples, with inert credential placeholders.
+description: 'Synthetic payload based on AWS''s IAM and STS CloudTrail examples, with inert credential placeholders.'
 raw_sample: >-
   {"eventName":"AssumeRole","eventSource":"sts.example","eventType":"AwsApiCall","readOnly":true,
   "userIdentity":{"type":"IAMUser","userName":"alice","accountId":"123456789012"},

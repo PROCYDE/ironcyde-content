@@ -1,5 +1,5 @@
 ---
-# A rule name without a known keyword and without a file: Detection Finding, with the user as evidence and an Unknown severity.
+description: 'A rule name without a known keyword and without a file: Detection Finding, with the user as evidence and an Unknown severity.'
 raw_sample: '{"output":"Something unusual happened","rule":"Custom anomaly","output_fields":{"user.name":"carol"},"hostname":"node1"}'
 expected:
   class_uid: 2004

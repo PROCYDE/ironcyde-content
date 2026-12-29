@@ -1,5 +1,5 @@
 ---
-# A network rule for an event that neither opens nor listens: Traffic; with no address and no host name the endpoint is a placeholder.
+description: 'A network rule for an event that neither opens nor listens: Traffic; with no address and no host name the endpoint is a placeholder.'
 raw_sample: '{"output":"Inbound traffic to container","priority":"Debug","rule":"Unexpected inbound traffic","output_fields":{"evt.type":"recvfrom","container.name":"web"}}'
 expected:
   class_uid: 4001

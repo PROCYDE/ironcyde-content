@@ -1,5 +1,5 @@
 ---
-# A service account reads an object: Read, allowed, with the request path and the resource.
+description: 'A service account reads an object: Read, allowed, with the request path and the resource.'
 raw_sample: '{"kind":"Event","apiVersion":"audit.k8s.io/v1","level":"Metadata","auditID":"00000000-0000-0000-0000-000000000001","stage":"ResponseComplete","requestURI":"/api/v1/namespaces/kube-system/endpoints/kubelet?timeout=10s","verb":"get","user":{"username":"system:serviceaccount:monitoring:metrics-operator","uid":"00000000-0000-0000-0000-000000000002","groups":["system:serviceaccounts","system:authenticated"],"extra":{"authentication.kubernetes.io/pod-name":["metrics-operator-0"]}},"sourceIPs":["192.0.2.2"],"userAgent":"PrometheusOperator/0.95.2","objectRef":{"resource":"endpoints","namespace":"kube-system","name":"kubelet","apiVersion":"v1"},"responseStatus":{"metadata":{},"code":200},"requestReceivedTimestamp":"2026-11-16T21:48:06.933696Z","stageTimestamp":"2026-11-16T21:48:07.203887Z","annotations":{"authorization.k8s.io/decision":"allow","authorization.k8s.io/reason":"RBAC: allowed by ClusterRoleBinding"}}'
 expected:
   class_uid: 6003

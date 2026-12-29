@@ -1,5 +1,5 @@
 ---
-# A risk evaluation that let the request through: a finding with the request allowed; an actor type OCSF does not list.
+description: 'A risk evaluation that let the request through: a finding with the request allowed; an actor type OCSF does not list.'
 raw_sample: '{"actor":{"id":"0oaEXAMPLECLIENT0001","type":"PublicClientApp","alternateId":"client-app","displayName":"Example Client"},"eventType":"user.risk.detect","outcome":{"result":"ALLOW"},"severity":"INFO"}'
 expected:
   class_uid: 2004

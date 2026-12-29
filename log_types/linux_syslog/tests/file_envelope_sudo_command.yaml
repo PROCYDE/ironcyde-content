@@ -1,5 +1,5 @@
 ---
-# A sudo command line inside a file shipper's JSON.
+description: 'A sudo command line inside a file shipper''s JSON.'
 raw_sample: '{"appname": "/var/log/auth.log", "hostname": "web1", "message": "2026-10-06T10:00:01.123456+02:00 web1 sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id"}'
 expected:
   class_uid: 1007

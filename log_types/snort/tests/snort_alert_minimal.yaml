@@ -1,5 +1,5 @@
 ---
-# Only a message: no addresses, so no evidence; no action, so no profile; an Unknown severity.
+description: 'Only a message: no addresses, so no evidence; no action, so no profile; an Unknown severity.'
 raw_sample: '{"msg":"Example rule without context"}'
 expected:
   class_uid: 2004

@@ -1,5 +1,5 @@
 ---
-# An alert without an alert object or addresses: no evidence, an Unknown severity, no profile.
+description: 'An alert without an alert object or addresses: no evidence, an Unknown severity, no profile.'
 raw_sample: '{"event_type":"alert","timestamp":"2026-10-15T09:18:47.000Z"}'
 expected:
   class_uid: 2004

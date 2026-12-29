@@ -1,5 +1,5 @@
 ---
-# Only an ID: no host, so no device; the severity is Unknown and the title is left out.
+description: 'Only an ID: no host, so no device; the severity is Unknown and the title is left out.'
 raw_sample: '{"id":"ldt:00000000000000000000000000000000:10000003","Severity":"n/a"}'
 expected:
   class_uid: 2004

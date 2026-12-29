@@ -1,5 +1,5 @@
 ---
-# Synthetic sample using the default alert_json fields from the Snort 3 Rule Writing Guide.
+description: 'Synthetic sample using the default alert_json fields from the Snort 3 Rule Writing Guide.'
 raw_sample: '{"timestamp":"10/14-14:39:43.000000","pkt_num":5,"proto":"TCP","pkt_gen":"stream_tcp","pkt_len":97,"dir":"C2S","src_ap":"192.0.2.44:50284","dst_ap":"198.51.100.35:80","rule":"3:2100004:2","action":"would_drop"}'
 expected:
   class_uid: 2004

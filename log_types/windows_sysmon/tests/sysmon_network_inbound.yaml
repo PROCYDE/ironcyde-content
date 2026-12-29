@@ -1,5 +1,5 @@
 ---
-# An accepted (inbound) connection with host names only for the source, an invalid source address and an unlisted protocol.
+description: 'An accepted (inbound) connection with host names only for the source, an invalid source address and an unlisted protocol.'
 raw_sample: '{"Computer":"WEB1.example.test","EventRecordID":5001,"EventID":3,"event_data":{"UtcTime":"2026-10-15 09:43:00.000","ProcessGuid":"{00000000-0000-0000-0000-000000000001}","ProcessId":"4","Image":"System","User":"NT AUTHORITY\\SYSTEM","Protocol":"sctp","Initiated":"false","SourceIp":"-","SourceHostname":"CLIENT1.example.test","SourcePort":"50000","DestinationIp":"2001:db8::10","DestinationPort":"445"}}'
 expected:
   class_uid: 4001

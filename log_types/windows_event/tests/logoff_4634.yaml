@@ -1,5 +1,5 @@
 ---
-# A logoff: Logoff, with the session that ended.
+description: 'A logoff: Logoff, with the session that ended.'
 raw_sample: '{"EventID":4634,"Computer":"WEB1","event_data":{"TargetUserSid":"S-1-5-21-1111111111-2222222222-3333333333-1001","TargetUserName":"alice","TargetDomainName":"EXAMPLE","TargetLogonId":"0x5a234a5","LogonType":"10"},"TimeCreated":"2026-10-15T09:22:00Z"}'
 expected:
   class_uid: 3002

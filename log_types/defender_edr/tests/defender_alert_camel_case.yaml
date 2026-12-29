@@ -1,5 +1,5 @@
 ---
-# The camelCase form: a process on a Linux host (the path keeps its own separator), and a remediation OCSF does not list.
+description: 'The camelCase form: a process on a Linux host (the path keeps its own separator), and a remediation OCSF does not list.'
 raw_sample: '{"alertId":"da00000000000000000001","title":"Unusual sign-in","severity":"medium","category":"InitialAccess","deviceName":"web2","accountName":"bob","fileName":"curl","ProcessId":77,"FolderPath":"/usr/bin","processCommandLine":"curl -s http://www.example.org/x","eventTime":"2026-10-15T09:30:00Z","RemediationAction":"Investigate"}'
 expected:
   class_uid: 2004
