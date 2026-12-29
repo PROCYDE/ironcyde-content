@@ -29,7 +29,7 @@ concurrency:
 env:
   # The IRONCYDE release whose checks the content must pass, pinned by digest so a moved tag cannot change what the
   # content is checked against. Renovate updates the tag and the digest together (custom manager in renovate.json).
-  IRONCYDE_API_IMAGE: registry.procyde.online/ironcyde/ironcyde-api:5.1.0@sha256:e2c947894cc9eefd57c72f38e50da2d7ae07660de1c9e2b16d92f231257e32c5
+  IRONCYDE_API_IMAGE: registry.procyde.online/ironcyde/ironcyde-api:6.1.0@sha256:e3882197ae576f220a284445959559a205576cc33fbf8699870de1724e78c04c
 
 jobs:
   content-test:
