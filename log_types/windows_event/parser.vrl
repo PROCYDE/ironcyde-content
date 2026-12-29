@@ -19,10 +19,10 @@
 #   4798, 4799, 5379, 5382 -> Entity Management (3004): Read, for group memberships and stored credentials
 #   7036, 7040, 7045 of the Service Control Manager -> Windows Service Activity: Start, Stop, Reconfigure, Create
 #   1102, and 104 of the event log service -> Event Log Activity (1008): Clear;  521 -> Other, a failed write
-# Ignored: every other event of the operational channels (System, Application, Directory Service, ...), routine
-# directory access (4662), PowerShell records without a script, and OpenSSH lines without an outcome.
-# Any other event of the Security channel fails with its ID, so that a gap in the mapping stays visible, and an
-# unknown event never becomes a fake authentication.
+# Ignored: the operational events in the table "noise" below, by provider and ID, routine directory access (4662), and
+# OpenSSH lines without an outcome.
+# Any other event fails with its ID, so that a gap in the mapping stays visible, and an unknown event never becomes a
+# fake authentication.
 # The computer that logged the event is the device (host profile where the class asks for it). Host, domain and
 # account names are lowercased, as Windows treats them case-insensitively.
 
@@ -108,10 +108,65 @@ if !known {
   if security_channel {
     abort "unsupported Security event ID " + to_string(eid)
   }
-  if powershell_channel {
-    abort "ignored: PowerShell record without a script"
+  # Known events without security value, by provider and ID. Add only events whose meaning is known, never a whole
+  # channel: the System and Application logs also carry events worth mapping.
+  noise = {
+    "Microsoft-Windows-Security-SPP 16384": "software licensing",
+    "Microsoft-Windows-Security-SPP 16394": "software licensing",
+    "Microsoft-Windows-GroupPolicy 1500": "Group Policy applied",
+    "Microsoft-Windows-GroupPolicy 1501": "Group Policy applied",
+    "Microsoft-Windows-GroupPolicy 1502": "Group Policy applied",
+    "Microsoft-Windows-GroupPolicy 1503": "Group Policy applied",
+    "SceCli 1704": "Group Policy applied",
+    "Microsoft-Windows-WindowsUpdateClient 19": "Windows Update progress",
+    "Microsoft-Windows-WindowsUpdateClient 20": "Windows Update progress",
+    "Microsoft-Windows-WindowsUpdateClient 43": "Windows Update progress",
+    "Microsoft-Windows-WindowsUpdateClient 44": "Windows Update progress",
+    "ESENT 102": "database engine maintenance",
+    "ESENT 103": "database engine maintenance",
+    "ESENT 105": "database engine maintenance",
+    "ESENT 325": "database engine maintenance",
+    "ESENT 508": "database engine maintenance",
+    "ESENT 510": "database engine maintenance",
+    "NTDS ISAM 700": "database engine maintenance",
+    "NTDS ISAM 701": "database engine maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 1162": "directory service maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 2041": "directory service maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 3027": "directory service maintenance",
+    "Microsoft-Windows-ActiveDirectory_DomainService 3033": "directory service maintenance",
+    "Microsoft-Windows-Directory-Services-SAM 16647": "directory service maintenance",
+    "Microsoft-Windows-Directory-Services-SAM 16648": "directory service maintenance",
+    "LsaSrv 6148": "directory service maintenance",
+    "qemu-ga 1": "guest agent ping",
+    "Virtual Disk Service 3": "background service status",
+    "Virtual Disk Service 4": "background service status",
+    "VSS 8224": "background service status",
+    "edgeupdate 0": "background service status",
+    "Microsoft-Windows-Defrag 258": "storage optimization",
+    "Microsoft-Windows-Defrag 262": "storage optimization",
+    "Microsoft-Windows-Time-Service 50": "time service status",
+    "Microsoft-Windows-Time-Service 139": "time service status",
+    "Microsoft-Windows-Time-Service 142": "time service status",
+    "Microsoft-Windows-Kernel-General 24": "time service status",
+    "Microsoft-Windows-Kernel-General 16": "registry hive maintenance",
+    "EventLog 6013": "system uptime",
+    "Microsoft-Windows-DNS-Client 8014": "DNS registration",
+    "Windows Error Reporting 1001": "error report",
+    "System Restore 8216": "restore point skipped",
+    "Microsoft-Windows-PowerShell 40961": "PowerShell start-up",
+    "Microsoft-Windows-PowerShell 40962": "PowerShell start-up",
+    "Microsoft-Windows-PowerShell 53504": "PowerShell start-up",
+    "Microsoft-Windows-PowerShell 4100": "PowerShell error message",
   }
-  abort "ignored: operational event without a mapping"
+  reason = get(noise, [log_provider + " " + to_string(eid)]) ?? null
+  if is_string(reason) {
+    abort "ignored: " + string!(reason)
+  }
+  source = log_provider
+  if source == "" {
+    source = log_name
+  }
+  abort "unsupported event ID " + to_string(eid) + " of " + source
 }
 
 msg = to_string(raw.Message) ?? ""

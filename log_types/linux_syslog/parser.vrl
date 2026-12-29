@@ -8,8 +8,9 @@
 # as file shippers send it; and a JSON object with the message alone, whose program, host and PID have fields of their
 # own (journald). Without a zone a time is UTC.
 #
-# Ignored: programs without a mapping (cron, systemd, kernel, ...) and lines that repeat or frame an outcome logged on
-# its own (disconnects, logind sessions). An unknown line of a mapped program fails.
+# Ignored: cron jobs, the log shipper's own messages, and lines that repeat or frame an outcome logged on its own
+# (disconnects, logind and systemd user sessions). Any other program, and an unknown line of a known one, fails, so that
+# a program nobody has looked at stays visible.
 
 text = string(.message) ?? ""
 # The ingestion time, from the pipeline's lineage, stands in only for a time the event does not carry.
@@ -118,8 +119,19 @@ if program == "" {
 if program == "(systemd)" || program == "(sd-pam)" {
   abort "ignored: systemd user session"
 }
+if match(program, r'^(cron|crond|anacron)$') && match(msg, r'^(pam_unix\(cron[a-z]*:session\): session (opened|closed) for user |\(\S+\) CMD(END)? )') {
+  abort "ignored: cron job"
+}
+if program == "systemd-logind" && match(msg, r'^(New session \S+ of user |Removed session |Session \S+ logged out\.)') {
+  abort "ignored: logind session"
+}
+if program == "vector" {
+  abort "ignored: log shipper message"
+}
 if !auth_program && !account_program {
-  abort "ignored: program without a mapping"
+  # The name alone, without the instance or container ID some programs append.
+  program_name = parse_regex(program, r'^(?P<name>[a-z][a-z_.-]{0,63})') ?? {}
+  abort "no mapping for program " + (string(program_name.name) ?? "with an unusual name")
 }
 
 # activity_id: 1 Logon, 2 Logoff. status_id: 1 Success, 2 Failure.

@@ -37,14 +37,15 @@ Every event ends in exactly one of three ways:
 
 - **Never bend an event into a class it does not fit** to make a failure disappear.
 - **Ignore only what you recognize.** An `else` branch that ignores everything hides real gaps. In a stream that
-  carries all programs or channels of a host, an unmapped *program or channel* may be ignored; an unknown line of a
-  *mapped* one fails.
+  carries all programs or channels of a host, list the known noise, each kind with its own reason (`ignored: cron job`),
+  and end with a plain failure that names the program or event ID. The failure list then shows what nobody has looked at.
+  `windows_event` keeps such a list by provider and ID.
 - **Say why, in words that lead to a fix**: `unsupported Security event ID 4616`, `no valid source or destination
   address`, `unreadable timestamp`. Never `no_match`. IRONCYDE groups failures by message, so keep values that differ in
   every event (IDs, addresses, user names) out of it.
 - The raw event is always kept. After a parser learns a new event, a replay maps the old ones.
 
-IRONCYDE currently counts ignored events as parse failures; the `ignored:` prefix keeps them apart in the failure list.
+IRONCYDE releases that do not know the `ignored:` prefix count ignored events as parse failures and show the whole text.
 
 ## Read every envelope
 
