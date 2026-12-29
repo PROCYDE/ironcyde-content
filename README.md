@@ -8,10 +8,8 @@ This repository contains Log Type definitions, VRL normalization parsers, and re
 
 | Log Type key | Content |
 | --- | --- |
-| `atomic` | Atomic Red Team simulated technique artifacts (ATT&CK-mapped). |
 | `authentik` | Authentik authentication and application authorization events. |
 | `aws_cloudtrail` | AWS CloudTrail API activity. |
-| `caldera` | MITRE Caldera ability and step execution. |
 | `crowdstrike_falcon` | CrowdStrike Falcon detection summaries. |
 | `defender_edr` | Microsoft Defender for Endpoint alerts. |
 | `exim` | Exim mainlog SMTP activity, including VRFY reconnaissance. |
@@ -20,10 +18,8 @@ This repository contains Log Type definitions, VRL normalization parsers, and re
 | `linux_syslog` | Linux system logs (auth.log, secure, syslog, journald): logons and sessions, sudo commands, account and group changes. |
 | `okta_system_log` | Okta System Log authentication, admin, and lifecycle events. |
 | `palo_alto` | Palo Alto PAN-OS traffic and threat logs. |
-| `scanner_finding` | IRONCYDE scanner/recon findings (nuclei, nmap, trivy, gitleaks, ...). |
 | `snort` | Snort alert and flow events. |
 | `suricata` | Suricata EVE alert, DNS, HTTP, and flow events. |
-| `trex_emu` | TRex emu traffic records (DNS, HTTP, DHCP, ICMP, ARP, netflow). |
 | `zeek` | Zeek conn.log network activity. |
 | `windows_event` | Windows event log: Security, PowerShell, OpenSSH and Service Control Manager events (named values or Fluent Bit StringInserts). |
 | `windows_sysmon` | Windows Sysmon operational events (process, network, file, DNS, registry, module). |
