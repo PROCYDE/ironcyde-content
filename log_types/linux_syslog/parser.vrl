@@ -349,7 +349,13 @@ if is_object(sudo_run) {
   }
   . = compact(., array: false)
 } else if starts_with(msg_l, "disconnect") || match(msg_l, r'^(received disconnect|connection (closed|reset|from)|server listening|postponed |starting session|close session|input_userauth_request|debug\d?:|reverse mapping checking|did not receive identification)') || contains(msg_l, "input_userauth_request") {
-  abort "ignored: connection without an authentication outcome"
+  if starts_with(msg_l, "server listening") {
+    abort "ignored: SSH server start"
+  }
+  if match(msg_l, r'^debug\d?:') {
+    abort "ignored: SSH debug message"
+  }
+  abort "ignored: SSH connection without an authentication outcome"
 } else if activity_id == 0 {
   abort "unknown authentication line"
 } else {

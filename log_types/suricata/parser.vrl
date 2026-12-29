@@ -4,7 +4,7 @@
 #   dns   -> DNS Activity (4003): Query or Response by dns.type
 #   http  -> HTTP Activity (4002): the activity is the request method
 #   flow and every other event type that has addresses -> Network Activity (4001), Traffic
-# A record without an event type, or a network record without a valid address (stats, for example), is rejected.
+# Ignored: stats records. A record without an event type, or a network record without a valid address, fails.
 
 ingested = timestamp(%ironcyde.ingested_at) ?? now()
 raw = parse_json(string(.message) ?? "") ?? null

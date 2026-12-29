@@ -8,7 +8,8 @@
 #   "... rejected VRFY|RCPT|EXPN|MAIL ..."              -> Other, named by the SMTP command, Failure
 #   "VRFY failed for ..."   address verification failed -> Email Activity with an address, otherwise SMTP
 #                                                          Network Activity if a client or server is known
-# Ignored: queue runs, "Completed", connections and bounces without an envelope sender. Any other line fails.
+# Ignored: "Completed", queue runs, daemon starts, retries not due, SMTP connections and bounces without an envelope
+# sender. Any other line fails.
 
 ingested = timestamp(%ironcyde.ingested_at) ?? now()
 text = string(.message) ?? ""
@@ -28,9 +29,21 @@ if head == null {
   abort "not an Exim main log line"
 }
 rest = string!(head.rest)
-# Exim's own housekeeping, and the end of a message whose arrival and delivery have lines of their own.
-if rest == "Completed" || match(rest, r'^(Start|End) queue run: |^exim \S+ daemon (started|restarted)|^SIGHUP received|^Retry time not (yet )?reached|^SMTP connection from ') {
-  abort "ignored: line without a mail or an address check"
+# Lines without a mail or an address check. "Completed" ends a message whose arrival and delivery have lines of their own.
+if rest == "Completed" {
+  abort "ignored: end of a message"
+}
+if match(rest, r'^(Start|End) queue run: ') {
+  abort "ignored: queue run"
+}
+if match(rest, r'^exim \S+ daemon (started|restarted)|^SIGHUP received') {
+  abort "ignored: Exim daemon start"
+}
+if match(rest, r'^Retry time not (yet )?reached') {
+  abort "ignored: retry not due"
+}
+if starts_with(rest, "SMTP connection from ") {
+  abort "ignored: SMTP connection"
 }
 message_uid = string(head.id) ?? ""
 

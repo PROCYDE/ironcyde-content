@@ -10,7 +10,7 @@
 #   4103, 4104 -> Script Activity (1009): Execute
 #   4697 -> Windows Service Activity (201004, Windows extension): Create
 #   4662 on a DS object with Control Access (0x100) -> Entity Management (3004): Read, the replication
-#     read behind DCSync; every other 4662 is routine object access and rejected
+#     read behind DCSync; routine object access is ignored, a permission change fails
 #   4720 -> User Management (3007): Create;  4728 -> Group Management (3006): Add User
 #   4 on the OpenSSH/Operational channel -> Authentication (3002): Logon, from sshd's own words
 #   4698 to 4702 -> Scheduled Job Activity (1006): Create, Delete, Enable, Disable, Update
@@ -20,9 +20,9 @@
 #   7036, 7040, 7045 of the Service Control Manager -> Windows Service Activity: Start, Stop, Reconfigure, Create
 #   1102, and 104 of the event log service -> Event Log Activity (1008): Clear;  521 -> Other, a failed write
 # Ignored: the operational events in the table "noise" below, by provider and ID, routine directory access (4662), and
-# OpenSSH lines without an outcome.
-# Any other event fails with its ID, so that a gap in the mapping stays visible, and an unknown event never becomes a
-# fake authentication.
+# OpenSSH's server start, debug and connection lines.
+# Any other event fails with its ID, and any other OpenSSH line fails too, so that a gap in the mapping stays visible,
+# and an unknown event never becomes a fake authentication.
 # The computer that logged the event is the device (host profile where the class asks for it). Host, domain and
 # account names are lowercased, as Windows treats them case-insensitively.
 
@@ -806,11 +806,25 @@ if eid == 4688 || eid == 10 {
   }
 } else if eid == 4662 {
   # An operation on a directory object. Only a Control Access read of a DS object is mapped - the
-  # replication read behind DCSync, whose access mask carries 0x100; routine object access aborts.
+  # replication read behind DCSync, whose access mask carries 0x100; routine object access is ignored.
+  # Without an object server or a readable mask nobody can tell the two apart, so such an event fails.
   # The 0x100 bit is extracted arithmetically, as a % expression would read like metadata access.
-  mask = parse_int(to_string(ed.AccessMask) ?? "") ?? 0
+  object_server = downcase(to_string(ed.ObjectServer) ?? "")
+  if object_server == "" {
+    abort "no object server"
+  }
+  mask = parse_int(to_string(ed.AccessMask) ?? "") ?? -1
+  if mask < 0 {
+    abort "unreadable access mask"
+  }
   control_access = to_int(mask / 256) - 2 * to_int(mask / 512)
-  if downcase(to_string(ed.ObjectServer) ?? "") != "ds" || control_access != 1 {
+  if object_server != "ds" || control_access != 1 {
+    # WRITE_DAC (0x40000) and WRITE_OWNER (0x80000) change who may do what, such as granting replication rights.
+    write_dac = to_int(mask / 262144) - 2 * to_int(mask / 524288)
+    write_owner = to_int(mask / 524288) - 2 * to_int(mask / 1048576)
+    if write_dac == 1 || write_owner == 1 {
+      abort "unsupported permission change on a directory object"
+    }
     abort "ignored: routine directory object access"
   }
   class_uid = 3004
@@ -844,7 +858,7 @@ if eid == 4688 || eid == 10 {
   }
 } else if eid == 4 {
   # OpenSSH/Operational: sshd's own words. Only lines that record an authentication outcome are
-  # mapped; banners, disconnects and key-exchange lines abort.
+  # mapped. The known lines around them are ignored, each kind by name; any other line fails.
   class_uid = 3002
   activity_id = 1
   line = msg
@@ -854,14 +868,24 @@ if eid == 4688 || eid == 10 {
     line = replace(line, "sshd: ", "", count: 1)
   }
   ssh_failed = true
-  attempt = parse_regex(line, r'^Failed password for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
+  attempt = parse_regex(line, r'^Failed (?:password|publickey|keyboard-interactive\S*) for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
   if attempt == null {
     # No failed attempt: only an accepted one may take its place, or the line aborts.
     ssh_failed = false
     attempt = parse_regex(line, r'^Accepted (?:password|publickey|keyboard-interactive\S*) for (?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d+)') ?? null
   }
   if attempt == null {
-    abort "ignored: OpenSSH line without an authentication outcome"
+    line_l = downcase(line)
+    if starts_with(line_l, "server listening") {
+      abort "ignored: SSH server start"
+    }
+    if match(line_l, r'^debug\d?:') {
+      abort "ignored: SSH debug message"
+    }
+    if match(line_l, r'^(received disconnect|disconnect(ed|ing)? |connection (closed|reset|from)|postponed |starting session|close session|reverse mapping checking|did not receive identification)') {
+      abort "ignored: SSH connection without an authentication outcome"
+    }
+    abort "unknown OpenSSH line"
   }
   ssh_attempt = object!(attempt)
   # An SSH account name is case-sensitive and stays as written.
