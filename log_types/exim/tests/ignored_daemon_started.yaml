@@ -1,0 +1,4 @@
+---
+description: 'The daemon starts and names its options.'
+raw_sample: '2026-03-01 10:00:00 +0000 exim 4.98 daemon started: pid=812, -q30m, listening for SMTP on port 25 (IPv4)'
+expected_ignored: Exim daemon start

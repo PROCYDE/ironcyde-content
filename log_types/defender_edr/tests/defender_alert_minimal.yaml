@@ -1,9 +1,11 @@
 ---
 description: 'Only a title and no time: no device, no evidence, an Unknown severity and no profile.'
 raw_sample: '{"Title":"Test alert"}'
+ingested_at: 2026-03-01T10:00:00Z
 expected:
   class_uid: 2004
   type_uid: 200401
+  time: 1772359200000
   severity_id: 0
   finding_info.title: Test alert
   device: null

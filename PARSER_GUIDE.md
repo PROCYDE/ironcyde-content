@@ -45,7 +45,8 @@ Every event ends in exactly one of three ways:
   every event (IDs, addresses, user names) out of it.
 - The raw event is always kept. After a parser learns a new event, a replay maps the old ones.
 
-IRONCYDE releases that do not know the `ignored:` prefix count ignored events as parse failures and show the whole text.
+IRONCYDE counts ignored events on their own, with their reasons, and leaves them out of the parse failures. A case with
+`expected_ignored` proves that a rule catches the events it is meant for.
 
 ## Read every envelope
 
@@ -79,7 +80,8 @@ warning, so test it.
    neither, the year of an old line is a guess: import such logs in an envelope that carries a time.
 
 Cover the source's *native* time format, not only ISO 8601: Snort writes `03/01-10:00:00.007123`, PAN-OS
-`2026/03/01 10:00:00`, journald microseconds since 1970. Have one case with a date years back.
+`2026/03/01 10:00:00`, journald microseconds since 1970. Have one case with a date years back. Where the parser falls
+back to the ingestion time, for the whole time or for the year, set `ingested_at` in a case and assert `time`.
 
 Keep the text you read the time from in `metadata.original_time`.
 
@@ -139,9 +141,10 @@ the choice of class or outcome is not clear from this guide.
 ## Checklist
 
 - [ ] The header names inputs, classes, and what is ignored or rejected.
-- [ ] Every rejection has a reason; recognized noise starts with `ignored:`.
+- [ ] Every rejection has a reason; recognized noise starts with `ignored:`, and each such reason has a case.
 - [ ] Each wrapping and each native time format has a case, and one case is years old.
 - [ ] An unreadable time is rejected; nothing is compared with the clock.
+- [ ] A case with `ingested_at` covers each fallback to the ingestion time.
 - [ ] Every branch has a case that asserts `class_uid`, `type_uid`, `metadata.profiles` and the values it produces.
 - [ ] Samples contain only documentation values.
 - [ ] `content test --strict` and `check_test_data.py` pass.

@@ -1,0 +1,4 @@
+---
+description: 'Software licensing: event 16384 of Microsoft-Windows-Security-SPP.'
+raw_sample: '{"ProviderName": "Microsoft-Windows-Security-SPP", "EventID": 16384, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "Application", "Computer": "DC01.example.test", "Message": "", "StringInserts": []}'
+expected_ignored: software licensing

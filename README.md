@@ -28,7 +28,7 @@ Most parsers produce OCSF events from raw or JSON-wrapped messages. A parser rej
 why: a reason that starts with `ignored:` marks known events without security value, any other reason a gap or a broken
 event. The comment at the top of each parser names its inputs, its classes and what it ignores.
 
-The content uses repository format 2 and needs IRONCYDE 6.0.0 or later.
+The content uses repository format 3 and needs IRONCYDE 7.0.0 or later.
 
 ## Review a parser
 

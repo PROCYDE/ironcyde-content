@@ -1,0 +1,4 @@
+---
+description: 'logind repeats a logon that sshd logged.'
+raw_sample: 'Mar  1 10:00:00 web1 systemd-logind[700]: New session 42 of user alice.'
+expected_ignored: logind session

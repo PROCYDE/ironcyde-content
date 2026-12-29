@@ -1,0 +1,4 @@
+---
+description: 'PAM opens the session of a cron job.'
+raw_sample: 'Mar  1 10:00:00 web1 CRON[4242]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)'
+expected_ignored: cron job

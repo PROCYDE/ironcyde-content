@@ -1,0 +1,4 @@
+---
+description: 'useradd logs the new group once more for each database file.'
+raw_sample: 'Mar  1 10:00:00 web1 useradd[4242]: group added to /etc/group: name=deploy, GID=1001'
+expected_ignored: repeated account change

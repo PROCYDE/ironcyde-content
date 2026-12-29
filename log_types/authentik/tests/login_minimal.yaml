@@ -1,9 +1,11 @@
 ---
 description: 'Only an action: the required user is a placeholder and the time is the ingest time.'
 raw_sample: '{"action": "login"}'
+ingested_at: 2026-03-01T10:00:00Z
 expected:
   class_uid: 3002
   type_uid: 300201
+  time: 1772359200000
   user.name: unknown
   service.name: authentik
   metadata.original_time: null

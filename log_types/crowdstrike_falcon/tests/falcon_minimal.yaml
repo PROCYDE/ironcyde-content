@@ -1,9 +1,11 @@
 ---
 description: 'Only an ID: no host, so no device; the severity is Unknown and the title is left out.'
 raw_sample: '{"id":"ldt:00000000000000000000000000000000:10000003","Severity":"n/a"}'
+ingested_at: 2026-03-01T10:00:00Z
 expected:
   class_uid: 2004
   type_uid: 200401
+  time: 1772359200000
   severity_id: 0
   finding_info.uid: ldt:00000000000000000000000000000000:10000003
   finding_info.title: null

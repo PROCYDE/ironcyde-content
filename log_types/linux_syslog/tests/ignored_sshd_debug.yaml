@@ -1,0 +1,4 @@
+---
+description: 'A debug line of sshd.'
+raw_sample: 'Mar  1 10:00:00 web1 sshd[4242]: debug1: Forked child 4243.'
+expected_ignored: SSH debug message

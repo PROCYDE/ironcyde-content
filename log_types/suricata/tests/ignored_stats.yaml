@@ -1,0 +1,4 @@
+---
+description: 'Suricata''s own counters.'
+raw_sample: '{"timestamp": "2026-03-01T10:00:00.000000+0000", "event_type": "stats", "stats": {"uptime": 42}}'
+expected_ignored: statistics

@@ -1,0 +1,11 @@
+---
+description: 'The year is that of the receipt, not of the run, so a replay years later gives the same time.'
+raw_sample: 'Jun 14 15:16:01 web1 sshd[4242]: Accepted publickey for deploy from 192.0.2.10 port 51000 ssh2'
+ingested_at: 2024-06-14T15:16:04Z
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  status_id: 1
+  user.name: deploy
+  time: 1718378161000
+  metadata.profiles: []

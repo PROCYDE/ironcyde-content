@@ -1,0 +1,4 @@
+---
+description: 'A closed connection; attempts to log on have events of their own.'
+raw_sample: '{"ProviderName": "OpenSSH", "EventID": 4, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "OpenSSH/Operational", "Computer": "DC01.example.test", "Message": "sshd-session: Connection closed by 192.0.2.10 port 51000 [preauth]", "StringInserts": []}'
+expected_ignored: SSH connection without an authentication outcome

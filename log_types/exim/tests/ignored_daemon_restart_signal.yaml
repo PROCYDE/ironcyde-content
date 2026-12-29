@@ -1,0 +1,4 @@
+---
+description: 'The daemon is told to read its configuration again.'
+raw_sample: '2026-03-01 10:00:00 +0000 SIGHUP received: re-exec daemon'
+expected_ignored: Exim daemon start

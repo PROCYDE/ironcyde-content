@@ -1,0 +1,4 @@
+---
+description: 'Cron runs a command.'
+raw_sample: 'Mar  1 10:00:00 web1 CRON[4242]: (root) CMD (/usr/bin/true)'
+expected_ignored: cron job

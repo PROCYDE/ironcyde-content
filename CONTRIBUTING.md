@@ -26,6 +26,17 @@ expected:
   metadata.profiles: []
 ```
 
+A case for an event the parser ignores names the exact reason instead of expected fields. Two more fields are optional:
+`description` says what the case checks, and IRONCYDE shows it with the case; `ingested_at` is when the sample counts
+as received, as a time with an offset.
+
+```yaml
+description: Cron runs a command.
+raw_sample: 'Mar  1 10:00:00 web1 CRON[4242]: (root) CMD (/usr/bin/true)'
+ingested_at: 2026-03-01T10:00:03Z
+expected_ignored: cron job
+```
+
 Assertions cover meaningful stable values, not generated execution timestamps. A parser receives
 the original raw text in `.message`, including when that text is JSON; decode it explicitly.
 
@@ -42,12 +53,14 @@ rest.
 - Each class a parser can emit, and each branch that shapes the event differently (an activity, an
   outcome, a fallback for a missing field, a placeholder for a required attribute), has at least one
   regression case.
-- Every case asserts `class_uid`, `type_uid` and `metadata.profiles`, and beyond that the values the
+- Each reason a parser ignores events for has at least one case with `expected_ignored`.
+- Every other case asserts `class_uid`, `type_uid` and `metadata.profiles`, and beyond that the values the
   branch is there to produce. Assert absence with `null` where a branch must leave a field out.
 - Write each class a parser emits as a literal (`class_uid = 4001`), so the strict check can find a class
   without a case.
-- Rejections cannot be asserted: a case whose sample the parser aborts fails. Say in the parser's header
-  what it rejects and why.
+- Failures cannot be asserted: a case fails when the parser aborts its sample for any reason but `ignored:`. Say in the
+  parser's header what it rejects and why.
+- Write what a case checks into its `description`, not into a comment: an installation keeps only the field.
 
 **Every rejection has a reason.**
 
@@ -61,6 +74,7 @@ rest.
 
 - A parser never judges a time by the clock or the ingestion time, since events may be replayed or historical.
 - A time that is present but unreadable is rejected. Only an event without any time gets `%ironcyde.ingested_at`.
+- Each parser has a case for an event without a time, or without a year, that sets `ingested_at` and asserts `time`.
 - See [Get the time right](PARSER_GUIDE.md#get-the-time-right).
 
 **The output is valid OCSF and complete.**
@@ -242,8 +256,8 @@ docker run --rm --network none -v "$PWD:/content:ro" \
   registry.procyde.online/ironcyde/ironcyde-api:<version> content test --strict /content
 ```
 
-The check does not verify that every case asserts `class_uid`, `type_uid` and `metadata.profiles`, or that
-every branch of a parser has a case. Reviewers check those rules.
+The check does not verify that every case with expected fields asserts `class_uid`, `type_uid` and
+`metadata.profiles`, or that every branch of a parser and every reason to ignore an event has a case. Reviewers check those rules.
 
 ### Moving to a new OCSF version
 
@@ -268,8 +282,10 @@ Until then, parsers stay on the version the pinned release validates.
 
 ## Publish a reviewed update
 
-- Keep `format_version: 2`. IRONCYDE 6.0.0 and later read it; an older release refuses the whole repository. Format 2
-  adds an optional `dashboards/` directory. A root directory other than `log_types/`, `dashboards/` and those that start
+- Keep `format_version: 3`. IRONCYDE 7.0.0 and later read it; an older release refuses the whole repository and keeps
+  the content it has installed. Format 2 added an optional `dashboards/` directory, format 3 the case fields
+  `expected_ignored`, `ingested_at` and `description`; it also refuses files it does not know in `log_types/`, such as a
+  case named `.yml`. A root directory other than `log_types/`, `dashboards/` and those that start
   with a dot makes the repository invalid, so documentation lives in files at the root.
 - Keep content within the documented repository format.
 - Document parser retirement explicitly; do not use an empty parser as a retirement signal.

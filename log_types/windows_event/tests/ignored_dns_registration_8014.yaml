@@ -1,0 +1,4 @@
+---
+description: 'DNS registration: event 8014 of Microsoft-Windows-DNS-Client.'
+raw_sample: '{"ProviderName": "Microsoft-Windows-DNS-Client", "EventID": 8014, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "Message": "", "StringInserts": []}'
+expected_ignored: DNS registration

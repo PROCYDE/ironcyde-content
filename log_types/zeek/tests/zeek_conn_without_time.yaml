@@ -1,0 +1,10 @@
+---
+description: 'A record without ts happened when it was received.'
+raw_sample: '{"uid": "CAbCdE1fGhIjKlMnO", "id.orig_h": "192.0.2.10", "id.orig_p": 51000, "id.resp_h": "198.51.100.20", "id.resp_p": 443, "proto": "tcp", "conn_state": "SF"}'
+ingested_at: 2026-03-01T10:00:00Z
+expected:
+  class_uid: 4001
+  type_uid: 400106
+  time: 1772359200000
+  metadata.original_time: null
+  metadata.profiles: []

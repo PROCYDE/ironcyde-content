@@ -1,0 +1,4 @@
+---
+description: 'A queue run starts.'
+raw_sample: '2026-03-01 10:00:00 +0000 Start queue run: pid=4242'
+expected_ignored: queue run

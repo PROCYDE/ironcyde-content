@@ -1,0 +1,4 @@
+---
+description: 'The service manager of a user starts; the logon has a line of its own.'
+raw_sample: 'Mar  1 10:00:00 web1 (systemd)[4242]: pam_unix(systemd-user:session): session opened for user alice(uid=1000) by alice(uid=0)'
+expected_ignored: systemd user session

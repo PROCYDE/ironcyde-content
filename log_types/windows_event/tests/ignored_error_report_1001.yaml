@@ -1,0 +1,4 @@
+---
+description: 'Error report: event 1001 of Windows Error Reporting.'
+raw_sample: '{"ProviderName": "Windows Error Reporting", "EventID": 1001, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "Application", "Computer": "DC01.example.test", "Message": "", "StringInserts": []}'
+expected_ignored: error report
