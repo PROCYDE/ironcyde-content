@@ -1,5 +1,5 @@
 ---
-# A network rule: Network Activity, Open, with the client and server tuple, the process as actor (host profile) and the container.
+description: 'A network rule: Network Activity, Open, with the client and server tuple, the process as actor (host profile) and the container.'
 raw_sample: '{"output":"Unexpected outbound connection","priority":"Error","rule":"Unexpected outbound connection destination","time":"2026-10-15T09:17:02Z","output_fields":{"evt.type":"connect","fd.cip":"192.0.2.23","fd.cport":40112,"fd.sip":"203.0.113.80","fd.sport":443,"fd.l4proto":"tcp","proc.name":"curl","proc.pid":4242,"user.name":"alice","container.id":"0123456789ab","container.image.id":"sha256:0000000000000000000000000000000000000000000000000000000000000003","container.image.repository":"docker.io/library/nginx","container.image.tag":"1.27"},"hostname":"node1","tags":["T1071.001"]}'
 expected:
   class_uid: 4001

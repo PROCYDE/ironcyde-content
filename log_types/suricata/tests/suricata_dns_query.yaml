@@ -1,5 +1,5 @@
 ---
-# A DNS query.
+description: 'A DNS query.'
 raw_sample: '{"timestamp":"2026-10-15T09:18:48.000Z","flow_id":1000000000001,"event_type":"dns","src_ip":"192.0.2.23","src_port":51000,"dest_ip":"198.51.100.1","dest_port":53,"proto":"UDP","dns":{"type":"query","id":4711,"rrname":"www.example.com","rrtype":"A"}}'
 expected:
   class_uid: 4003

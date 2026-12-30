@@ -1,0 +1,4 @@
+---
+description: 'The same line, whole, in the JSON of a file shipper.'
+raw_sample: '{"message": "Mar  1 10:00:00 web1 CRON[4242]: (root) CMD (/usr/bin/true)", "timestamp": "2026-03-01T10:00:01Z"}'
+expected_ignored: cron job

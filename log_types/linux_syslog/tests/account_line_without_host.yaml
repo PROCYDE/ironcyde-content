@@ -1,5 +1,5 @@
 ---
-# journald without a host name: no device and no host profile.
+description: 'journald without a host name: no device and no host profile.'
 raw_sample: '{"MESSAGE": "delete user ''bob''", "SYSLOG_IDENTIFIER": "userdel", "__REALTIME_TIMESTAMP": "1791273601123000"}'
 expected:
   class_uid: 3007

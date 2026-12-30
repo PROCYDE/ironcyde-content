@@ -1,0 +1,12 @@
+---
+description: 'The time names no year and nothing else in the event does: a December line received in January is from the year before.'
+raw_sample: 'Dec 31 23:59:58 web1 sshd[4242]: Failed password for root from 192.0.2.10 port 51000 ssh2'
+ingested_at: 2026-01-01T00:00:03Z
+expected:
+  class_uid: 3002
+  type_uid: 300201
+  status_id: 2
+  user.name: root
+  time: 1767225598000
+  metadata.original_time: Dec 31 23:59:58
+  metadata.profiles: []

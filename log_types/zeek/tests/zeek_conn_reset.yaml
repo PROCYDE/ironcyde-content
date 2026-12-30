@@ -1,5 +1,5 @@
 ---
-# A reset connection with src/dst keys; an invalid responder address leaves only the source endpoint.
+description: 'A reset connection with src/dst keys; an invalid responder address leaves only the source endpoint.'
 raw_sample: '{"ts":1792056883,"src":"192.0.2.23","sport":40001,"dst":"unknown","dport":443,"proto":"tcp","conn_state":"RSTO"}'
 expected:
   class_uid: 4001

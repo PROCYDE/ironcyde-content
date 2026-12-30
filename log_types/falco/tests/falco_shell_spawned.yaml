@@ -1,5 +1,5 @@
 ---
-# A process rule on the host itself (no container): Process Activity, Launch, with the user as actor.
+description: 'A process rule on the host itself (no container): Process Activity, Launch, with the user as actor.'
 raw_sample: '{"output":"A shell was spawned (user=bob shell=bash)","priority":"Notice","rule":"Terminal shell in host","time":"2026-10-15T09:17:00Z","output_fields":{"evt.type":"execve","proc.name":"bash","proc.cmdline":"bash -i","proc.pid":5151,"user.name":"bob","container.id":"host"},"hostname":"node1","source":"syscall"}'
 expected:
   class_uid: 1007

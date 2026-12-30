@@ -1,5 +1,5 @@
 ---
-# A script block typed at the prompt (no path) by an unqualified user, without script text: the message stands in for the content.
+description: 'A script block typed at the prompt (no path) by an unqualified user, without script text: the message stands in for the content.'
 raw_sample: '{"EventID":4104,"Computer":"WEB1","UserID":"Alice","message":"Creating Scriptblock text (1 of 1):","event_data":{"MessageNumber":"1","MessageTotal":"1","ScriptBlockId":"{22222222-2222-2222-2222-222222222222}"}}'
 expected:
   class_uid: 1009

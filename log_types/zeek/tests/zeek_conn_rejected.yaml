@@ -1,5 +1,5 @@
 ---
-# A rejected attempt in the flat key form, with an ISO 8601 time.
+description: 'A rejected attempt in the flat key form, with an ISO 8601 time.'
 raw_sample: '{"ts":"2026-10-15T09:34:43.000Z","orig_h":"203.0.113.9","orig_p":40022,"resp_h":"192.0.2.23","resp_p":22,"proto":"tcp","conn_state":"REJ","local_orig":false,"local_resp":true}'
 expected:
   class_uid: 4001

@@ -1,9 +1,11 @@
 ---
-# Only an event name: Update, with the placeholders the required actor and source need.
+description: 'Only an event name: Update, with the placeholders the required actor and source need.'
 raw_sample: '{"eventName":"ModifyInstanceAttribute","eventSource":"ec2.amazonaws.com"}'
+ingested_at: 2026-03-01T10:00:00Z
 expected:
   class_uid: 6003
   type_uid: 600303
+  time: 1772359200000
   actor.user.name: unknown
   src_endpoint.name: unknown
   cloud.provider: AWS

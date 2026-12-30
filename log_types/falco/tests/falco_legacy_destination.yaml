@@ -1,5 +1,5 @@
 ---
-# The older destination field still identifies the peer when fd.sip is missing.
+description: 'The older destination field still identifies the peer when fd.sip is missing.'
 raw_sample: '{"rule":"Unexpected outbound connection","output":"Example outbound connection","output_fields":{"evt.type":"connect","fd.cip":"192.0.2.23","fd.dip":"203.0.113.80"}}'
 expected:
   class_uid: 4001

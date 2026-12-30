@@ -1,0 +1,4 @@
+---
+description: 'A deferred message is not tried again yet.'
+raw_sample: '2026-03-01 10:00:00 +0000 1wAbCd-0001Ab-Cd Retry time not yet reached'
+expected_ignored: retry not due

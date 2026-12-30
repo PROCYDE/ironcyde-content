@@ -1,5 +1,5 @@
 ---
-# The snake_case export form: a 0-100 severity, an ISO 8601 time, a process on a Linux host (the path keeps its own separator).
+description: 'The snake_case export form: a 0-100 severity, an ISO 8601 time, a process on a Linux host (the path keeps its own separator).'
 raw_sample: '{"detect_name":"Suspicious Logon","detection_id":"ldt:00000000000000000000000000000000:10000002","severity":65,"hostname":"web2","user_name":"bob","filename":"curl","ProcessId":"100000000002","FilePath":"/usr/bin/","local_ip":"not-an-ip","tactic":"Initial Access","technique":"Valid Accounts","created_timestamp":"2026-10-15T09:24:48Z","PatternDispositionDescription":"Detection, standard detection."}'
 expected:
   class_uid: 2004

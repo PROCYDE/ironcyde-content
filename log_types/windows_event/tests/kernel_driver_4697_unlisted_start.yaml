@@ -1,5 +1,5 @@
 ---
-# A kernel driver (0x1) with a start type outside Microsoft's table (0 to 4): kept as text under Other (99).
+description: 'A kernel driver (0x1) with a start type outside Microsoft''s table (0 to 4): kept as text under Other (99).'
 raw_sample: '{"EventID":4697,"Computer":"WS9","event_data":{"SubjectUserSid":"S-1-5-18","SubjectUserName":"WS9$","SubjectDomainName":"EXAMPLE","SubjectLogonId":"0x3e7","ServiceName":"kdrv","ServiceFileName":"System32\\drivers\\kdrv.sys","ServiceType":"0x1","ServiceStartType":"5","ServiceAccount":"-"},"TimeCreated":"2026-10-15T09:50:00Z"}'
 expected:
   class_uid: 201004

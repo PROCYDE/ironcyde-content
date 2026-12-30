@@ -1,9 +1,11 @@
 ---
-# A new process without IDs, creator or computer: the event's own ID identifies the process, and the required actor and device are placeholders.
+description: 'A new process without IDs, creator or computer: the event''s own ID identifies the process, and the required actor and device are placeholders.'
 raw_sample: '{"EventID":4688,"event_data":{"NewProcessName":"notepad.exe"}}'
+ingested_at: 2026-03-01T10:00:00Z
 expected:
   class_uid: 1007
   type_uid: 100701
+  time: 1772359200000
   process.name: notepad.exe
   process.file.name: notepad.exe
   process.file.path: null

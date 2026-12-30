@@ -1,5 +1,5 @@
 ---
-# An NTLM credential validation on a domain controller: Logon over NTLM from the named workstation; no computer name, so the package is the service.
+description: 'An NTLM credential validation on a domain controller: Logon over NTLM from the named workstation; no computer name, so the package is the service.'
 raw_sample: '{"EventID":4776,"event_data":{"PackageName":"MICROSOFT_AUTHENTICATION_PACKAGE_V1_0","TargetUserName":"alice","Workstation":"WEB2","Status":"0xC0000064"},"TimeCreated":"2026-10-15T09:23:02Z"}'
 expected:
   class_uid: 3002

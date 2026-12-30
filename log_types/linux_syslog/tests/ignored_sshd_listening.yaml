@@ -1,0 +1,4 @@
+---
+description: 'sshd starts to listen.'
+raw_sample: 'Mar  1 10:00:00 web1 sshd[812]: Server listening on 0.0.0.0 port 22.'
+expected_ignored: SSH server start

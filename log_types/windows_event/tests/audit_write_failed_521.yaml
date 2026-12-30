@@ -1,5 +1,5 @@
 ---
-# The Security log could not be written: Other, named Write.
+description: 'The Security log could not be written: Other, named Write.'
 raw_sample: '{"ProviderName": "Security", "EventID": 521, "Keywords": "0x80000000000000", "TimeCreated": "2026-11-17 05:02:49 -0500", "EventRecordID": 4711, "Channel": "Security", "Computer": "DC01.example.test", "UserID": "", "Message": "", "StringInserts": ["0xc0000008", "0", "1"]}'
 expected:
   class_uid: 1008

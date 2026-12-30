@@ -1,5 +1,5 @@
 ---
-# Both times are years old and agree: UtcTime counts, and the age does not matter.
+description: 'Both times are years old and agree: UtcTime counts, and the age does not matter.'
 raw_sample: '{"ProviderName": "Microsoft-Windows-Sysmon", "EventID": 22, "TimeCreated": "2018-03-01 05:02:49 -0500", "Channel": "Microsoft-Windows-Sysmon/Operational", "Computer": "PC01.example.test", "Message": "Dns query:\r\nRuleName: -\r\nUtcTime: 2018-03-01 10:02:47.100\r\nProcessGuid: {00000000-0000-0000-0000-000000000001}\r\nProcessId: 4242\r\nQueryName: www.example.com\r\nQueryStatus: 0\r\nQueryResults: ::ffff:192.0.2.80;\r\nImage: C:\\Tools\\client.exe\r\nUser: EXAMPLE\\alice"}'
 expected:
   class_uid: 4003

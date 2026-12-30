@@ -1,5 +1,5 @@
 ---
-# A prevented detection with a sub-technique, the process, its hash and the host.
+description: 'A prevented detection with a sub-technique, the process, its hash and the host.'
 raw_sample: '{"event_simpleName":"DetectionSummaryEvent","cid":"00000000000000000000000000000000","aid":"11111111111111111111111111111111","DetectName":"Credential Theft via LSASS Access","DetectDescription":"A process opened a handle to LSASS consistent with credential theft.","DetectionId":"ldt:00000000000000000000000000000000:10000001","SeverityName":"High","Severity":4,"Tactic":"Credential Access","Technique":"LSASS Memory","TechniqueId":"T1003.001","ComputerName":"WEB1","MachineDomain":"example.test","UserName":"alice","FileName":"procdump64.exe","FilePath":"\\Device\\HarddiskVolume2\\Users\\Public","CommandLine":"procdump64.exe -accepteula -ma lsass.exe C:\\Windows\\Temp\\l.dmp","ProcessId":"100000000001","SHA256HashData":"0000000000000000000000000000000000000000000000000000000000000001","LocalIP":"192.0.2.12","RemoteAddress":"203.0.113.50","PatternDispositionDescription":"Prevention, process killed.","FalconHostLink":"https://falcon.example.com/activity/detections/detail/00000000000000000000000000000000","timestamp":"1792058688"}'
 expected:
   class_uid: 2004

@@ -1,0 +1,4 @@
+---
+description: 'A closed connection; attempts to log on have lines of their own.'
+raw_sample: 'Mar  1 10:00:00 web1 sshd[4242]: Connection closed by 192.0.2.10 port 51000 [preauth]'
+expected_ignored: SSH connection without an authentication outcome

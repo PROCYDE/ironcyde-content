@@ -1,5 +1,5 @@
 ---
-# A logout: Logoff; without an application the service is authentik itself.
+description: 'A logout: Logoff; without an application the service is authentik itself.'
 raw_sample: '{"action": "logout", "app": "authentik.events.signals", "created": "2026-11-16T21:58:49.191791+00:00", "user_email": "admin@example.com", "client_ip": "2001:db8:3f41:1000:4bb9:dce9:c93a:b2a6", "context": {"http_request": {"args": {}, "path": "/api/v3/flows/executor/default-invalidation-flow/", "method": "GET", "request_id": "00000000000000000000000000000004", "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"}}}'
 expected:
   class_uid: 3002

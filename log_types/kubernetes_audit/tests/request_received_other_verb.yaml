@@ -1,9 +1,11 @@
 ---
-# A verb outside the standard ones at the RequestReceived stage: activity Other, no outcome yet, and the placeholders the required actor and source need.
+description: 'A verb outside the standard ones at the RequestReceived stage: activity Other, no outcome yet, and the placeholders the required actor and source need.'
 raw_sample: '{"auditID":"00000000-0000-0000-0000-000000000013","stage":"RequestReceived","verb":"Impersonate","requestURI":"/api/v1/users/alice"}'
+ingested_at: 2026-03-01T10:00:00Z
 expected:
   class_uid: 6003
   type_uid: 600399
+  time: 1772359200000
   activity_name: impersonate
   status_id: null
   status_code: null

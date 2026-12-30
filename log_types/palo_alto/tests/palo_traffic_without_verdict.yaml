@@ -1,5 +1,5 @@
 ---
-# No action and no rule: plain traffic without an outcome and without a profile.
+description: 'No action and no rule: plain traffic without an outcome and without a profile.'
 raw_sample: '{"src":"192.0.2.12","dst":"203.0.113.34","timestamp":"2026-10-15T09:48:48Z"}'
 expected:
   class_uid: 4001

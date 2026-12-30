@@ -1,0 +1,4 @@
+---
+description: 'The log shipper writes about itself.'
+raw_sample: '{"message": "Vector has started.", "program": "vector", "host": "web1", "timestamp": "2026-03-01T10:00:00Z"}'
+expected_ignored: log shipper message

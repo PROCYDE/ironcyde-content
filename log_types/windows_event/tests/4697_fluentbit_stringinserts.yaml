@@ -1,5 +1,5 @@
 ---
-# Microsoft Learn's sample event 4697 (account, domain and computer replaced), as Fluent Bit winevtlog StringInserts.
+description: 'Microsoft Learn''s sample event 4697 (account, domain and computer replaced), as Fluent Bit winevtlog StringInserts.'
 raw_sample: '{"ProviderName":"Microsoft-Windows-Security-Auditing","EventID":4697,"TimeCreated":"2026-11-17 05:35:03 -0500","EventRecordID":2778,"Channel":"Security","Computer":"DC01.corp.example.test","Message":"A service was installed in the system.","StringInserts":["S-1-5-18","WEB1$","EXAMPLE","0x3e7","AppHostSvc","%windir%\\system32\\svchost.exe -k apphost","0x20","2","localSystem"],"range_id":"TEST"}'
 expected:
   class_uid: 201004

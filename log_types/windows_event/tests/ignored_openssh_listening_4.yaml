@@ -1,0 +1,4 @@
+---
+description: 'sshd starts to listen.'
+raw_sample: '{"ProviderName": "OpenSSH", "EventID": 4, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "OpenSSH/Operational", "Computer": "DC01.example.test", "Message": "sshd: Server listening on 0.0.0.0 port 22.", "StringInserts": []}'
+expected_ignored: SSH server start

@@ -1,5 +1,5 @@
 ---
-# A quarantined alert with the process, its hash, the account and the remote address.
+description: 'A quarantined alert with the process, its hash, the account and the remote address.'
 raw_sample: '{"AlertId":"da00000000000000000000","IncidentId":100001,"Title":"Suspicious PowerShell download cradle","Severity":"High","Category":"Execution","DetectionSource":"WindowsDefenderAtp","ThreatName":"Trojan:PowerShell/Example.A","DeviceId":"0000000000000000000000000000000000000000","DeviceName":"web1.example.test","AccountName":"alice","AccountDomain":"EXAMPLE","FileName":"powershell.exe","FolderPath":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0","SHA256":"0000000000000000000000000000000000000000000000000000000000000002","ProcessCommandLine":"powershell.exe -nop -w hidden -enc AAAA","ProcessId":4242,"InitiatingProcessFileName":"explorer.exe","InitiatingProcessId":1200,"EventTime":"2026-10-15T09:24:44Z","RemediationAction":"Quarantine","RemoteIP":"203.0.113.166","ReportId":1000001}'
 expected:
   class_uid: 2004

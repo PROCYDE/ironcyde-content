@@ -1,5 +1,5 @@
 ---
-# ProcessCreate with named event data: hashes, parent, session and a rule name that carries a sub-technique.
+description: 'ProcessCreate with named event data: hashes, parent, session and a rule name that carries a sub-technique.'
 raw_sample: '{"Computer":"WEB1.example.test","EventRecordID":5001,"EventID":1,"event_data":{"RuleName":"technique_id=T1059.001,technique_name=PowerShell","UtcTime":"2026-10-15 09:39:52.123","ProcessGuid":"{00000000-0000-0000-0000-000000000001}","ProcessId":"4242","Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -nop -w hidden -c Get-Date","CurrentDirectory":"C:\\Users\\alice\\","User":"EXAMPLE\\Alice","LogonId":"0x5a234a5","IntegrityLevel":"High","Hashes":"SHA256=0000000000000000000000000000000000000000000000000000000000000004,MD5=00000000000000000000000000000005,IMPHASH=00000000000000000000000000000006,SHA1=0000000000000000000000000000000000000007","ParentProcessGuid":"{00000000-0000-0000-0000-000000000002}","ParentProcessId":"1000","ParentImage":"C:\\Windows\\explorer.exe","ParentCommandLine":"C:\\Windows\\explorer.exe"}}'
 expected:
   class_uid: 1007

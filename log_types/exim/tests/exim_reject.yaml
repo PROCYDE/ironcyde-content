@@ -1,5 +1,5 @@
 ---
-# A rejected VRFY probe in the JSON form: activity Other named by the command, with the probed address.
+description: 'A rejected VRFY probe in the JSON form: activity Other named by the command, with the probed address.'
 raw_sample: '{"message":"2026-10-15 09:55:46 H=(scanner) [203.0.113.166] F=<> rejected VRFY failed for jsmith@example.com","program":"exim4","hostname":"mail1","src_ip":"203.0.113.166"}'
 expected:
   class_uid: 4009

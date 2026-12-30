@@ -1,5 +1,5 @@
 ---
-# When the local process accepts a connection, the remote peer is the client.
+description: 'When the local process accepts a connection, the remote peer is the client.'
 raw_sample: '{"rule":"Unexpected inbound connection","output":"Example inbound connection","output_fields":{"evt.type":"accept4","fd.lip":"2001:db8::80","fd.lport":443,"fd.rip":"2001:db8::23","fd.rport":42010,"fd.l4proto":"tcp"}}'
 expected:
   class_uid: 4001

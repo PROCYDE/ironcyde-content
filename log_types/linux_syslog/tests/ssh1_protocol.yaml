@@ -1,4 +1,4 @@
-# OpenSSH 7.3 and older name protocol 1 as ssh1.
+description: 'OpenSSH 7.3 and older name protocol 1 as ssh1.'
 raw_sample: 'Oct  6 10:00:01 web1 sshd[4242]: Failed password for root from 203.0.113.9 port 51000 ssh1'
 expected:
   class_uid: 3002

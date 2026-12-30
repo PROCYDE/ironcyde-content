@@ -1,0 +1,11 @@
+---
+description: 'Without a year and a seconds field, the receipt gives the year: a December alert received in January is from the year before.'
+raw_sample: '{"timestamp": "12/31-23:59:58.123456", "src_ap": "192.0.2.10:51000", "dst_ap": "198.51.100.20:80", "proto": "TCP", "msg": "Example rule", "rule": "1:1000001:1"}'
+ingested_at: 2026-01-01T00:00:03Z
+expected:
+  class_uid: 2004
+  type_uid: 200401
+  finding_info.title: Example rule
+  time: 1767225598123
+  metadata.original_time: 12/31-23:59:58.123456
+  metadata.profiles: []

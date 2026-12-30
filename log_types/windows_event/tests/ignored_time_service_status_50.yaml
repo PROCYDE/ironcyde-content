@@ -1,0 +1,4 @@
+---
+description: 'Time service status: event 50 of Microsoft-Windows-Time-Service.'
+raw_sample: '{"ProviderName": "Microsoft-Windows-Time-Service", "EventID": 50, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "Message": "", "StringInserts": []}'
+expected_ignored: time service status

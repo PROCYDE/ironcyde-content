@@ -1,9 +1,11 @@
 ---
-# ProcessCreate with only an image: the event's own ID identifies the process, a parent without an ID stays out, and the required actor and device are placeholders. Without any event time the process has no creation time.
+description: 'ProcessCreate with only an image: the event''s own ID identifies the process, a parent without an ID stays out, and the required actor and device are placeholders. Without any event time the process has no creation time.'
 raw_sample: '{"EventID":1,"event_data":{"RuleName":"-","Image":"notepad.exe","ParentImage":"C:\\Windows\\explorer.exe","IntegrityLevel":"AppContainer"}}'
+ingested_at: 2026-03-01T10:00:00Z
 expected:
   class_uid: 1007
   type_uid: 100701
+  time: 1772359200000
   process.created_time: null
   process.name: notepad.exe
   process.file.path: null

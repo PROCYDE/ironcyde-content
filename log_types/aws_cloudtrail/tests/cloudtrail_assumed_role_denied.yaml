@@ -1,5 +1,5 @@
 ---
-# A denied read by an assumed role: the actor is the role, not the session name; the session has MFA.
+description: 'A denied read by an assumed role: the actor is the role, not the session name; the session has MFA.'
 raw_sample: '{"userIdentity":{"type":"AssumedRole","principalId":"AROAEXAMPLEROLE00000:session-1","arn":"arn:aws:sts::123456789012:assumed-role/ExampleRole/session-1","accountId":"123456789012","sessionContext":{"sessionIssuer":{"type":"Role","arn":"arn:aws:iam::123456789012:role/ExampleRole","userName":"ExampleRole"},"attributes":{"creationDate":"2026-10-15T09:00:00Z","mfaAuthenticated":"true"}}},"eventTime":"2026-10-15T09:50:00Z","eventSource":"s3.amazonaws.com","eventName":"GetObject","awsRegion":"eu-central-1","sourceIPAddress":"2001:db8::78","errorCode":"AccessDenied","errorMessage":"Access Denied","requestID":"EXAMPLEREQUESTID0001","eventID":"00000000-0000-4000-8000-000000000004","readOnly":true}'
 expected:
   class_uid: 6003

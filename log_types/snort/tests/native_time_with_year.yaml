@@ -1,5 +1,5 @@
 ---
-# Snort's own time form with the -y option.
+description: 'Snort''s own time form with the -y option.'
 raw_sample: '{"timestamp": "19/03/01-10:00:00.123456", "src_ap": "192.0.2.10:51000", "dst_ap": "198.51.100.20:80", "proto": "TCP", "msg": "Example rule", "rule": "1:1000001:1"}'
 expected:
   class_uid: 2004

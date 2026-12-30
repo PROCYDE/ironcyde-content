@@ -1,5 +1,5 @@
 ---
-# A security event without an outcome and without an actor: no verdict, so no profile; the actor is a placeholder.
+description: 'A security event without an outcome and without an actor: no verdict, so no profile; the actor is a placeholder.'
 raw_sample: '{"eventType":"security.internal.threat.detected","displayMessage":"Okta detected a threat"}'
 expected:
   class_uid: 2004

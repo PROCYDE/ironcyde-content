@@ -1,5 +1,5 @@
 ---
-# A new process with hexadecimal IDs: Launch, with the creator as parent and actor, and the new process's own account.
+description: 'A new process with hexadecimal IDs: Launch, with the creator as parent and actor, and the new process''s own account.'
 raw_sample: '{"EventID":4688,"Computer":"WEB1","event_data":{"SubjectUserSid":"S-1-5-21-1111111111-2222222222-3333333333-1001","SubjectUserName":"Alice","SubjectDomainName":"EXAMPLE","NewProcessId":"0x1f4c","NewProcessName":"C:\\Windows\\System32\\cmd.exe","TokenElevationType":"%%1936","ProcessId":"0x1a4","CommandLine":"cmd.exe /c whoami","TargetUserSid":"S-1-0-0","TargetUserName":"svc-task","TargetDomainName":"EXAMPLE","ParentProcessName":"C:\\Windows\\explorer.exe","MandatoryLabel":"S-1-16-12288"},"TimeCreated":"2026-10-15T09:25:00Z","EventRecordID":4712}'
 expected:
   class_uid: 1007

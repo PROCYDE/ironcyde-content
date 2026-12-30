@@ -1,5 +1,5 @@
 ---
-# A policy rule: Detection Finding with the rule as analytic, the process, container and file as evidence, and the techniques in finding_info.
+description: 'A policy rule: Detection Finding with the rule as analytic, the process, container and file as evidence, and the techniques in finding_info.'
 raw_sample: '{"output":"Privileged container started (user=root image=nginx)","priority":"Alert","rule":"Launch Privileged Container","time":"2026-10-15T09:17:03Z","output_fields":{"proc.name":"runc","proc.pid":900,"user.name":"root","container.id":"0123456789ad","container.name":"priv","fd.name":"/etc/shadow"},"hostname":"node1","tags":["T1610"]}'
 expected:
   class_uid: 2004

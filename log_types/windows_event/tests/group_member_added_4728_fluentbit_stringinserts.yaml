@@ -1,6 +1,5 @@
 ---
-# The same group addition through Fluent Bit winevtlog, whose positional StringInserts put the
-# member's fields before the subject's.
+description: 'The same group addition through Fluent Bit winevtlog, whose positional StringInserts put the member''s fields before the subject''s.'
 raw_sample: '{"date":1794909769.0,"ProviderName":"Microsoft-Windows-Security-Auditing","EventID":4728,"Version":0,"Level":0,"Task":13826,"Opcode":0,"Keywords":"0x8020000000000000","TimeCreated":"2026-11-17 05:02:49 -0500","EventRecordID":86103,"ProcessID":652,"ThreadID":844,"Channel":"Security","Computer":"DC1.example.test","UserID":"","Message":"A member was added to a security-enabled global group.","StringInserts":["CN=deploy,CN=Users,DC=corp,DC=example,DC=test","S-1-5-21-1111111111-2222222222-3333333333-1107","Domain Admins","corp","S-1-5-21-1111111111-2222222222-3333333333-512","S-1-5-21-1111111111-2222222222-3333333333-500","alice","CORP","0x1f3ac21","-"],"range_id":"TEST"}'
 expected:
   class_uid: 3006

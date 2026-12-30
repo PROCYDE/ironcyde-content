@@ -1,0 +1,4 @@
+---
+description: 'Registry hive maintenance: event 16 of Microsoft-Windows-Kernel-General.'
+raw_sample: '{"ProviderName": "Microsoft-Windows-Kernel-General", "EventID": 16, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "Message": "", "StringInserts": []}'
+expected_ignored: registry hive maintenance

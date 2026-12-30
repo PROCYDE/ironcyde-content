@@ -1,5 +1,5 @@
 ---
-# Snort's alert_json logger appends :port to the unbracketed IPv6 address.
+description: 'Snort''s alert_json logger appends :port to the unbracketed IPv6 address.'
 raw_sample: '{"proto":"TCP","src_ap":"2001:db8::44:5353","dst_ap":"2001:db8::35:443","rule":"1:2100005:0","action":"drop"}'
 expected:
   class_uid: 2004

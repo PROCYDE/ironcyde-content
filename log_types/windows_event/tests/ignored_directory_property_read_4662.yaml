@@ -1,0 +1,4 @@
+---
+description: 'A property of a directory object is read, which happens all the time; only Control Access (0x100) is mapped.'
+raw_sample: '{"EventID": 4662, "Channel": "Security", "Computer": "DC1.example.test", "TimeCreated": "2026-03-01T10:00:00Z", "event_data": {"SubjectUserName": "alice", "SubjectDomainName": "EXAMPLE", "ObjectServer": "DS", "ObjectName": "%{e0167643-27f1-4cce-b4c1-8d00260ca0ff}", "AccessMask": "0x10"}}'
+expected_ignored: routine directory object access

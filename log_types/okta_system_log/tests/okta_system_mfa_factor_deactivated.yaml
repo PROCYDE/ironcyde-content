@@ -1,5 +1,5 @@
 ---
-# An admin turns a factor type off for the organization: API Activity, not an authentication. Deactivating deletes nothing, so the activity is Other.
+description: 'An admin turns a factor type off for the organization: API Activity, not an authentication. Deactivating deletes nothing, so the activity is Other.'
 raw_sample: '{"actor":{"id":"00uEXAMPLEUSER000001","type":"User","alternateId":"alice@example.com","displayName":"Alice Example"},"client":{"ipAddress":"203.0.113.12"},"eventType":"system.mfa.factor.deactivate","outcome":{"result":"SUCCESS"},"severity":"INFO"}'
 expected:
   class_uid: 6003

@@ -13,7 +13,8 @@ read [PARSER_GUIDE.md](PARSER_GUIDE.md): it holds the decisions on Log Type boun
   content follows the [quality rules](CONTRIBUTING.md#quality-rules-for-this-repository). CI runs
   IRONCYDE's strict content test; reviewers check the rules it cannot:
   - a regression case for every class and every branch a parser can emit, fallbacks and placeholders
-    included; each case asserts `class_uid`, `type_uid` and `metadata.profiles`;
+    included; each case asserts `class_uid`, `type_uid` and `metadata.profiles`, or, for a reason to ignore an event,
+    `expected_ignored`;
   - valid OCSF for the version in `metadata.version` with no warning except missing recommended attributes;
     fill those where the source has the data, and never invent a value;
   - hosts, addresses, users, processes, hashes and URLs at their OCSF paths, not in `unmapped`;

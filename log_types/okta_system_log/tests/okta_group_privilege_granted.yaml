@@ -1,5 +1,5 @@
 ---
-# group.privilege.grant: Group Management for the target group, with the target user.
+description: 'group.privilege.grant: Group Management for the target group, with the target user.'
 raw_sample: '{"actor":{"id":"00uEXAMPLEADMIN00000","type":"User","alternateId":"admin@example.com","displayName":"Admin Example"},"eventType":"group.privilege.grant","outcome":{"result":"SUCCESS"},"severity":"INFO","target":[{"id":"00uEXAMPLEUSER000002","type":"User","alternateId":"bob@example.com","displayName":"Bob Example"},{"id":"00gEXAMPLEGROUP00001","type":"UserGroup","alternateId":"unknown","displayName":"Admins"}]}'
 expected:
   class_uid: 3006

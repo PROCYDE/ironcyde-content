@@ -1,5 +1,5 @@
 ---
-# journald export keys (MESSAGE, SYSLOG_IDENTIFIER, SYSLOG_PID) and no host name: the service alone says where the logon happened.
+description: 'journald export keys (MESSAGE, SYSLOG_IDENTIFIER, SYSLOG_PID) and no host name: the service alone says where the logon happened.'
 raw_sample: '{"MESSAGE":"Accepted password for alice from 2001:db8::9 port 50222 ssh2","SYSLOG_IDENTIFIER":"sshd","SYSLOG_PID":"4242","time":"2026-09-29T09:00:00Z"}'
 expected:
   class_uid: 3002

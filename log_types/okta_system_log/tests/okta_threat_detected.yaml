@@ -1,5 +1,5 @@
 ---
-# A blocked request from a suspicious address: a finding with the actor, client and request as evidence, and the request denied.
+description: 'A blocked request from a suspicious address: a finding with the actor, client and request as evidence, and the request denied.'
 raw_sample: '{"actor":{"id":"unknown","type":"User","alternateId":"unknown","displayName":"unknown"},"client":{"ipAddress":"203.0.113.12","userAgent":{"rawUserAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0","os":"Windows 10","browser":"CHROME"},"geographicalContext":{"country":"Germany","city":"Example City","state":"Example State","geolocation":{"lat":50.93,"lon":6.93}},"zone":"null","device":"Computer"},"displayMessage":"Request from suspicious actor","eventType":"security.threat.detected","outcome":{"result":"DENY","reason":"Password Spray"},"published":"2026-10-15T09:48:00.000Z","severity":"WARN","transaction":{"id":"EXAMPLETRANSACTION02"},"uuid":"00000000-0000-4000-8000-000000000003"}'
 expected:
   class_uid: 2004

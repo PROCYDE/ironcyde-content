@@ -1,0 +1,4 @@
+---
+description: 'Background service status: event 3 of Virtual Disk Service.'
+raw_sample: '{"ProviderName": "Virtual Disk Service", "EventID": 3, "TimeCreated": "2026-03-01 10:00:00 +0000", "EventRecordID": 4711, "Channel": "System", "Computer": "DC01.example.test", "Message": "", "StringInserts": []}'
+expected_ignored: background service status

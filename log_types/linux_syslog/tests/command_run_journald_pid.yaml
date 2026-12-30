@@ -1,5 +1,5 @@
 ---
-# A sudo command from a journald export: SYSLOG_PID is sudo's PID.
+description: 'A sudo command from a journald export: SYSLOG_PID is sudo''s PID.'
 raw_sample: '{"MESSAGE":"alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id","SYSLOG_IDENTIFIER":"sudo","SYSLOG_PID":"4343","hostname":"web1"}'
 expected:
   class_uid: 1007
